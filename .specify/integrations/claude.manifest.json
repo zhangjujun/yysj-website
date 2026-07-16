@@ -1,0 +1,16 @@
+{
+  "integration": "claude",
+  "version": "0.8.15.dev0",
+  "installed_at": "2026-07-16T07:33:16.548702+00:00",
+  "files": {
+    ".claude/skills/tc-analyze/SKILL.md": "54c8f62858bada0c7a00d32a29390dab45f2944976344492de34cc574b368e72",
+    ".claude/skills/tc-checklist/SKILL.md": "2e3c6f5ae3851b0507b3bf58e380f50237debdac0f4f9f20dd3c646da9e5f3db",
+    ".claude/skills/tc-clarify/SKILL.md": "0e885cb8c0a2b21699dbf6f2f11e1985b241a8aca8f2dfc239fd41e8213138b5",
+    ".claude/skills/tc-constitution/SKILL.md": "2484ee8e1998162612a4d88d4d9457416e0663ffe2d1279171a64d2964465cad",
+    ".claude/skills/tc-implement/SKILL.md": "000e95648b837bb432178ce43c2d30d2ab320f1db904c5f1d00cb9aa770db725",
+    ".claude/skills/tc-plan/SKILL.md": "5a92318b67fbfcd5f02aa0dbb540c34b60926db49922c003a25d2df96e8fa75a",
+    ".claude/skills/tc-specify/SKILL.md": "81ce7067d0668ccced20992c57ff3e256665eb248720ba591d79edec811b1f79",
+    ".claude/skills/tc-tasks/SKILL.md": "9ffc02446ea88ecc23ace1651ad39cad745dd35ab1e111b3b4647cf4af2a2327",
+    ".claude/skills/tc-taskstoissues/SKILL.md": "c0b7483d253f558a05aec8b632825df311f07d9418956b277a37fcc6a5d162ec"
+  }
+}

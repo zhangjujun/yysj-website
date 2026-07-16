@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEAT-BD-001 品牌设计展示官网 — 需求文档</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F7F7F5;
+    --text: #333333;
+    --text-secondary: #999999;
+    --text-heading: #0A0A0A;
+    --accent: #C9A961;
+    --border: #E5E5E5;
+    --code-bg: #F7F7F5;
+    --sidebar-width: 260px;
+    --max-content-width: 860px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* -- Sidebar -- */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 32px 24px;
+    z-index: 100;
+  }
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+  .sidebar nav a {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+    text-decoration: none;
+    padding: 5px 0;
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    margin-left: -14px;
+    transition: all 0.15s;
+  }
+  .sidebar nav a:hover,
+  .sidebar nav a.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .sidebar nav a.h2 { padding-left: 12px; }
+  .sidebar nav a.h3 { padding-left: 28px; font-size: 12px; color: var(--text-secondary); }
+
+  /* -- Main content -- */
+  .main {
+    margin-left: var(--sidebar-width);
+    max-width: var(--max-content-width);
+    padding: 48px 64px 96px;
+  }
+  .doc-meta {
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-meta h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-heading);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .doc-meta .meta-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .doc-meta .meta-tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  /* -- Typography -- */
+  h1 { font-size: 28px; font-weight: 700; color: var(--text-heading); margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 22px; font-weight: 600; color: var(--text-heading); margin: 40px 0 14px; }
+  h3 { font-size: 18px; font-weight: 600; color: var(--text-heading); margin: 32px 0 12px; }
+  h4 { font-size: 16px; font-weight: 600; color: var(--text-heading); margin: 24px 0 10px; }
+  h5 { font-size: 15px; font-weight: 600; color: var(--text); margin: 20px 0 8px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul, ol { margin: 0 0 14px 24px; }
+  li { margin-bottom: 4px; }
+  strong { font-weight: 600; color: var(--text-heading); }
+
+  /* -- Tables -- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14px;
+  }
+  thead th {
+    background: var(--surface);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-heading);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: #FAFAFA; }
+
+  /* -- Code / pre -- */
+  code {
+    font-family: "SF Mono", "Cascadia Code", "Fira Code", monospace;
+    font-size: 13px;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #d63384;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0 24px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: var(--text-heading);
+  }
+
+  /* -- Horizontal rule -- */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* -- Blockquote -- */
+  blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 12px 20px;
+    margin: 16px 0 24px;
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  /* -- Detail marker -- */
+  details { margin: 12px 0; }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* -- Back to top -- */
+  .back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--text-heading);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .back-to-top.visible { opacity: 0.8; }
+  .back-to-top:hover { opacity: 1; }
+
+  /* -- Responsive -- */
+  @media (max-width: 1024px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 32px 24px; }
+  }
+  @media (max-width: 640px) {
+    .main { padding: 24px 16px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    table { font-size: 12px; }
+    thead th, tbody td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-title">FEAT-BD-001</div>
+  <nav id="toc"></nav>
+</aside>
+
+<div class="main">
+  <div class="doc-meta">
+    <h1>FEAT-BD-001 品牌设计展示官网</h1>
+    <div class="meta-tags">
+      <span class="meta-tag">版本 1.0.0</span>
+      <span class="meta-tag">Draft</span>
+      <span class="meta-tag">2026-07-15</span>
+      <span class="meta-tag">前台 + CMS</span>
+    </div>
+  </div>
+  <div id="content">
+<h1 id="feat-bd-001">FEAT-BD-001 品牌设计展示官网</h1>
+<blockquote>
+<p><strong>Feature ID</strong>: FEAT-BD-001<br />
+<strong>模块</strong>: 品牌设计展示官网（前台 + CMS）<br />
+<strong>版本</strong>: 1.0.0<br />
+<strong>状态</strong>: Draft<br />
+<strong>创建日期</strong>: 2026-07-15<br />
+<strong>关联需求</strong>: 无</p>
+</blockquote>
+<hr />
+<h2 id="_1">目录</h2>
+<ul>
+<li><a href="#1-业务目标">1. 业务目标</a></li>
+<li><a href="#2-角色定义">2. 角色定义</a></li>
+<li><a href="#3-术语表">3. 术语表</a></li>
+<li><a href="#4-站点结构与导航">4. 站点结构与导航</a></li>
+<li><a href="#5-页面规划与线框图">5. 页面规划与线框图</a></li>
+<li><a href="#51-首页home">5.1 首页（Home）</a></li>
+<li><a href="#52-公司介绍about">5.2 公司介绍（About）</a></li>
+<li><a href="#53-优秀作品列表页works-list">5.3 优秀作品列表页（Works List）</a></li>
+<li><a href="#54-作品详情页work-detail">5.4 作品详情页（Work Detail）</a></li>
+<li><a href="#55-合作伙伴页partners">5.5 合作伙伴页（Partners）</a></li>
+<li><a href="#56-联系我们页contact">5.6 联系我们页（Contact）</a></li>
+<li><a href="#57-cms-后台布局">5.7 CMS 后台布局</a></li>
+<li><a href="#6-核心交互设计">6. 核心交互设计</a></li>
+<li><a href="#61-九宫格瀑布流展示">6.1 九宫格瀑布流展示</a></li>
+<li><a href="#62-作品卡片-hover-交互">6.2 作品卡片 Hover 交互</a></li>
+<li><a href="#63-图片加载策略">6.3 图片加载策略</a></li>
+<li><a href="#64-滚动动画">6.4 滚动动画</a></li>
+<li><a href="#7-ui-设计系统">7. UI 设计系统</a></li>
+<li><a href="#71-色彩系统">7.1 色彩系统</a></li>
+<li><a href="#72-字体系统">7.2 字体系统</a></li>
+<li><a href="#73-间距系统">7.3 间距系统</a></li>
+<li><a href="#74-栅格系统">7.4 栅格系统</a></li>
+<li><a href="#75-阴影与圆角">7.5 阴影与圆角</a></li>
+<li><a href="#76-响应式断点">7.6 响应式断点</a></li>
+<li><a href="#8-字段定义与数据库设计">8. 字段定义与数据库设计</a></li>
+<li><a href="#81-作品表t_portfolio">8.1 作品表</a></li>
+<li><a href="#82-作品图片表t_portfolio_image">8.2 作品图片表</a></li>
+<li><a href="#83-合作伙伴表t_partner">8.3 合作伙伴表</a></li>
+<li><a href="#84-公司信息表t_company_info">8.4 公司信息表</a></li>
+<li><a href="#85-联系留言表t_contact_message">8.5 联系留言表</a></li>
+<li><a href="#9-接口设计--前台">9. 接口设计 — 前台</a></li>
+<li><a href="#10-接口设计--cms-后台">10. 接口设计 — CMS 后台</a></li>
+<li><a href="#11-cms-后台功能">11. CMS 后台功能</a></li>
+<li><a href="#12-校验规则">12. 校验规则</a></li>
+<li><a href="#13-验收标准">13. 验收标准</a></li>
+<li><a href="#14-非功能性需求">14. 非功能性需求</a></li>
+<li><a href="#15-技术实现约束">15. 技术实现约束</a></li>
+<li><a href="#16-依赖与影响">16. 依赖与影响</a></li>
+<li><a href="#17-测试要点">17. 测试要点</a></li>
+<li><a href="#18-开放问题">18. 开放问题</a></li>
+<li><a href="#19-变更记录">19. 变更记录</a></li>
+</ul>
+<hr />
+<h2 id="1">1. 业务目标</h2>
+<p>构建一个以视觉冲击力为核心的品牌设计展示企业官网，对标站酷（ZCOOL）和 Behance 的作品流体验，聚焦以下目标：</p>
+<ol>
+<li><strong>作品展示</strong>：以九宫格瀑布流形式展示「画册设计」和「易拉宝设计」两大类作品，大图驱动，留白充足，极简主义风格</li>
+<li><strong>品牌传达</strong>：通过首页 Hero 区、公司介绍页传递品牌调性与专业能力</li>
+<li><strong>获客转化</strong>：联系我们页提供表单留资入口，沉淀潜在客户线索</li>
+<li><strong>自主可控</strong>：配套 CMS 后台，运营人员可自主管理作品内容，无需开发介入</li>
+</ol>
+<p><strong>核心指标</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: left;">目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">首屏加载（LCP）</td>
+<td style="text-align: left;">≤ 2.0s（CDN + 图片懒加载 + WebP）</td>
+</tr>
+<tr>
+<td style="text-align: left;">作品列表交互响应</td>
+<td style="text-align: left;">Hover 动画 ≤ 300ms，无卡顿</td>
+</tr>
+<tr>
+<td style="text-align: left;">CMS 内容发布</td>
+<td style="text-align: left;">从上传到上线 ≤ 5 分钟</td>
+</tr>
+<tr>
+<td style="text-align: left;">移动端适配</td>
+<td style="text-align: left;">核心页面在 375px 宽度下无横向滚动</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2">2. 角色定义</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">角色</th>
+<th style="text-align: left;">标识</th>
+<th style="text-align: left;">职责范围</th>
+<th style="text-align: left;">本需求涉及操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">访客</td>
+<td style="text-align: left;"><code>VISITOR</code></td>
+<td style="text-align: left;">浏览官网所有公开页面</td>
+<td style="text-align: left;">浏览作品、查看详情、提交联系表单</td>
+</tr>
+<tr>
+<td style="text-align: left;">内容管理员</td>
+<td style="text-align: left;"><code>CMS_EDITOR</code></td>
+<td style="text-align: left;">管理作品内容、合作伙伴信息</td>
+<td style="text-align: left;">作品 CRUD、图片上传、发布/下架、合作伙伴管理</td>
+</tr>
+<tr>
+<td style="text-align: left;">超级管理员</td>
+<td style="text-align: left;"><code>CMS_ADMIN</code></td>
+<td style="text-align: left;">管理全部 CMS 数据 + 系统配置</td>
+<td style="text-align: left;">所有 CMS 操作 + 留言管理 + 公司信息维护</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3">3. 术语表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">术语</th>
+<th style="text-align: left;">统一用法</th>
+<th style="text-align: left;">禁止混用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">作品</td>
+<td style="text-align: left;">「作品」</td>
+<td style="text-align: left;">~~案例~~、~~项目~~、~~案子~~</td>
+</tr>
+<tr>
+<td style="text-align: left;">画册设计</td>
+<td style="text-align: left;">「画册设计」</td>
+<td style="text-align: left;">~~画册~~（作为分类名时须带"设计"）</td>
+</tr>
+<tr>
+<td style="text-align: left;">易拉宝设计</td>
+<td style="text-align: left;">「易拉宝设计」</td>
+<td style="text-align: left;">~~展架~~、~~海报架~~</td>
+</tr>
+<tr>
+<td style="text-align: left;">封面图</td>
+<td style="text-align: left;">「封面图」</td>
+<td style="text-align: left;">~~缩略图~~、~~主图~~</td>
+</tr>
+<tr>
+<td style="text-align: left;">详情图组</td>
+<td style="text-align: left;">「详情图组」</td>
+<td style="text-align: left;">~~相册~~、~~图集~~</td>
+</tr>
+<tr>
+<td style="text-align: left;">合作伙伴</td>
+<td style="text-align: left;">「合作伙伴」</td>
+<td style="text-align: left;">~~客户~~、~~甲方~~、~~案例客户~~</td>
+</tr>
+<tr>
+<td style="text-align: left;">留言</td>
+<td style="text-align: left;">「留言」</td>
+<td style="text-align: left;">~~询盘~~、~~线索~~、~~咨询~~</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. 站点结构与导航</h2>
+<h3 id="41">4.1 站点地图</h3>
+<pre class="codehilite"><code>品牌设计展示官网
+├── 首页（/）
+├── 公司介绍（/about）
+├── 优秀作品（/works）
+│   ├── 画册设计（/works?category=album）
+│   ├── 易拉宝设计（/works?category=rollup）
+│   └── 作品详情（/works/:id）
+├── 合作伙伴（/partners）
+├── 联系我们（/contact）
+│
+└── CMS 后台（/admin）
+    ├── 登录（/admin/login）
+    ├── 作品管理（/admin/works）
+    │   ├── 作品列表
+    │   ├── 新建作品
+    │   └── 编辑作品
+    ├── 合作伙伴管理（/admin/partners）
+    ├── 留言管理（/admin/messages）
+    └── 公司信息（/admin/company）
+</code></pre>
+
+<h3 id="42">4.2 主导航栏</h3>
+<pre class="codehilite"><code>┌─────────────────────────────────────────────────────────────────┐
+│  [LOGO]   首页   公司介绍   优秀作品 ▾   合作伙伴   联系我们       │
+│                                ├── 画册设计                      │
+│                                └── 易拉宝设计                    │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<p><strong>导航行为</strong>：<br />
+- 「优秀作品」鼠标悬停时展开二级下拉菜单，含「画册设计」「易拉宝设计」<br />
+- 点击「优秀作品」本身跳转全部作品列表页<br />
+- 当前页面高亮对应的导航项<br />
+- 滚动时导航栏固定顶部（<code>position: sticky</code>），背景从透明渐变为纯白带阴影<br />
+- 移动端导航收起为汉堡菜单（☰）</p>
+<hr />
+<h2 id="5">5. 页面规划与线框图</h2>
+<h3 id="51-home">5.1 首页（Home）</h3>
+<pre class="codehilite"><code>┌─────────────────────────────────────────────────────────────┐
+│  [LOGO]   首页   公司介绍   优秀作品 ▾   合作伙伴   联系我们    │  ← 固定导航
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│                                                              │
+│              [ 全屏 Hero 大图 / 视频背景 ]                     │  ← 100vh
+│                                                              │
+│              「 以设计驱动品牌价值 」                           │  ← 大标题
+│              「 Brand by Design 」                            │  ← 副标题
+│                                                              │
+│                    [ 查看作品 → ]                             │  ← CTA 按钮
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ── 精选作品 ──                                              │  ← Section 标题
+│                                                              │
+│  ┌────────┐  ┌────────┐  ┌────────┐                        │  ← 九宫格 3列
+│  │        │  │        │  │        │                        │
+│  │  作品1  │  │  作品2  │  │  作品3  │                        │
+│  │        │  │        │  │        │                        │
+│  └────────┘  └────────┘  └────────┘                        │
+│  ┌────────┐  ┌────────┐  ┌────────┐                        │
+│  │  作品4  │  │  作品5  │  │  作品6  │                        │
+│  └────────┘  └────────┘  └────────┘                        │
+│                                                              │
+│                  [ 查看全部作品 → ]                            │  ← 链接按钮
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ── 服务领域 ──                                              │
+│                                                              │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐               │  ← 三栏图标卡
+│  │  🎨      │    │  📐      │    │  📢      │               │
+│  │ 画册设计  │    │ 品牌视觉  │    │ 易拉宝设计 │               │
+│  │ 品牌画册  │    │ VI 系统   │    │ 展览物料  │               │
+│  └──────────┘    └──────────┘    └──────────┘               │
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ── 合作伙伴 ──                                              │
+│                                                              │
+│  [LOGO]  [LOGO]  [LOGO]  [LOGO]  [LOGO]  [LOGO]             │  ← 灰度 Logo 横滚
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│  联系我们                                                      │
+│  电话：xxx-xxxx-xxxx   邮箱：hello@brand.com   地址：......     │  ← Footer
+│  © 2026 品牌设计  ICP 备案号                                   │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<p><strong>首页模块</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模块</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Hero 区</td>
+<td style="text-align: left;">全屏背景图/视频 + 品牌标语 + CTA 按钮</td>
+<td style="text-align: left;">静态配置</td>
+</tr>
+<tr>
+<td style="text-align: left;">精选作品</td>
+<td style="text-align: left;">最新 6 条已发布作品（按 <code>sort</code> 排序）</td>
+<td style="text-align: left;"><code>t_portfolio</code> WHERE <code>is_featured = 1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">服务领域</td>
+<td style="text-align: left;">三栏服务介绍（画册设计 / 品牌视觉 / 易拉宝设计）</td>
+<td style="text-align: left;">静态配置</td>
+</tr>
+<tr>
+<td style="text-align: left;">合作伙伴</td>
+<td style="text-align: left;">Logo 横向滚动展示</td>
+<td style="text-align: left;"><code>t_partner</code> WHERE <code>is_deleted = 0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Footer</td>
+<td style="text-align: left;">联系方式、版权信息</td>
+<td style="text-align: left;"><code>t_company_info</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-about">5.2 公司介绍（About）</h3>
+<pre class="codehilite"><code>┌─────────────────────────────────────────────────────────────┐
+│  [固定导航栏]                                                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ┌──────────────────────┐    ┌──────────────────────┐       │
+│  │                      │    │  关于我们              │       │
+│  │   [公司实景图片]       │    │                       │       │
+│  │                      │    │  公司简介文本......      │       │
+│  │                      │    │                       │       │
+│  └──────────────────────┘    │  [ 了解作品 → ]        │       │
+│                              └──────────────────────┘       │
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ── 核心数据 ──                                              │
+│                                                              │
+│  ┌──────┐   ┌──────┐   ┌──────┐   ┌──────┐               │  ← 数字滚动动画
+│  │ 10+  │   │ 200+ │   │ 50+  │   │ 98%  │               │
+│  │ 年份  │   │ 作品  │   │ 客户  │   │ 好评  │               │
+│  └──────┘   └──────┘   └──────┘   └──────┘               │
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ── 团队风采 ──                                              │
+│                                                              │
+│  ┌────────┐  ┌────────┐  ┌────────┐  ┌────────┐           │
+│  │ [头像]  │  │ [头像]  │  │ [头像]  │  │ [头像]  │           │
+│  │ 姓名    │  │ 姓名    │  │ 姓名    │  │ 姓名    │           │
+│  │ 职位    │  │ 职位    │  │ 职位    │  │ 职位    │           │
+│  └────────┘  └────────┘  └────────┘  └────────┘           │
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│  [Footer]                                                    │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<p><strong>页面内容来源</strong>：公司简介文本、核心数据、团队信息均由 CMS「公司信息」模块维护。</p>
+<h3 id="53-works-list">5.3 优秀作品列表页（Works List）</h3>
+<pre class="codehilite"><code>┌─────────────────────────────────────────────────────────────┐
+│  [固定导航栏]                                                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│                    ── 优秀作品 ──                             │  ← 页面标题
+│                                                              │
+│         [ 全部 ]  [ 画册设计 ]  [ 易拉宝设计 ]                 │  ← 分类 Tab
+│                                                              │
+│  ┌────────┐  ┌────────┐  ┌────────┐                        │
+│  │        │  │        │  │        │                        │  ← 瀑布流
+│  │  作品A  │  │  作品B  │  │  作品C  │                        │     九宫格
+│  │  (高)   │  │  (矮)   │  │  (高)   │                        │
+│  │        │  │        │  │        │                        │
+│  │        │  └────────┘  │        │                        │
+│  │        │  ┌────────┐  │        │                        │
+│  │        │  │  作品D  │  │        │                        │
+│  └────────┘  │  (中)   │  └────────┘                        │
+│  ┌────────┐  │        │  ┌────────┐                        │
+│  │  作品E  │  └────────┘  │  作品F  │                        │
+│  └────────┘              └────────┘                        │
+│                                                              │
+│                    [ 加载更多 ↓ ]                             │  ← 无限滚动
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│  [Footer]                                                    │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<p><strong>列表页行为</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">行为</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">分类切换</td>
+<td style="text-align: left;">点击 Tab 即时过滤，不刷新页面（前端过滤或追加请求）</td>
+</tr>
+<tr>
+<td style="text-align: left;">排序</td>
+<td style="text-align: left;">默认按 <code>sort</code> 字段排序，其次按 <code>publish_time DESC</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">分页</td>
+<td style="text-align: left;">无限滚动加载（Intersection Observer），每页 12 条</td>
+</tr>
+<tr>
+<td style="text-align: left;">空状态</td>
+<td style="text-align: left;">分类下无作品时显示「暂无作品，敬请期待」+ 插画</td>
+</tr>
+<tr>
+<td style="text-align: left;">URL 参数</td>
+<td style="text-align: left;"><code>?category=album</code> / <code>?category=rollup</code> / 不传=全部</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-work-detail">5.4 作品详情页（Work Detail）</h3>
+<pre class="codehilite"><code>┌─────────────────────────────────────────────────────────────┐
+│  [固定导航栏]                                                  │
+├─────────────────────────────────────────────────────────────┤
+│  ← 返回作品列表                                                │
+│                                                              │
+│  ┌────────────────────────────────────────────────────────┐ │
+│  │                                                        │ │
+│  │                    [详情大图 1]                          │ │  ← 详情图组
+│  │                                                        │ │     全宽展示
+│  │                                                        │ │
+│  └────────────────────────────────────────────────────────┘ │
+│  ┌────────────────────────────────────────────────────────┐ │
+│  │                    [详情大图 2]                          │ │
+│  └────────────────────────────────────────────────────────┘ │
+│                                                              │
+│  ┌──────────────────────────────────────┐                   │
+│  │  作品标题                              │                   │  ← 作品信息卡
+│  │  分类：画册设计                        │                   │     浮动在
+│  │  发布时间：2026-07-10                  │                   │     右侧或
+│  │                                       │                   │     底部
+│  │  设计说明                              │                   │
+│  │  本作品为 XX 品牌年度画册设计，         │                   │
+│  │  采用极简排版风格......                 │                   │
+│  │                                       │                   │
+│  │  [ 分享 ]  [ 上一作品 ]  [ 下一作品 ]   │                   │
+│  └──────────────────────────────────────┘                   │
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│  ── 更多作品 ──                                              │
+│  ┌────────┐  ┌────────┐  ┌────────┐                        │  ← 同分类推荐
+│  │  作品X  │  │  作品Y  │  │  作品Z  │                        │
+│  └────────┘  └────────┘  └────────┘                        │
+├─────────────────────────────────────────────────────────────┤
+│  [Footer]                                                    │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3 id="55-partners">5.5 合作伙伴页（Partners）</h3>
+<pre class="codehilite"><code>┌─────────────────────────────────────────────────────────────┐
+│  [固定导航栏]                                                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│                    ── 合作伙伴 ──                             │
+│                                                              │
+│  ┌────────┐  ┌────────┐  ┌────────┐  ┌────────┐           │
+│  │ [LOGO]  │  │ [LOGO]  │  │ [LOGO]  │  │ [LOGO]  │           │  ← 等高栅格
+│  │  客户A   │  │  客户B   │  │  客户C   │  │  客户D   │           │     4列
+│  └────────┘  └────────┘  └────────┘  └────────┘           │
+│  ┌────────┐  ┌────────┐  ┌────────┐  ┌────────┐           │
+│  │ [LOGO]  │  │ [LOGO]  │  │ [LOGO]  │  │ [LOGO]  │           │
+│  │  客户E   │  │  客户F   │  │  客户G   │  │  客户H   │           │
+│  └────────┘  └────────┘  └────────┘  └────────┘           │
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│  [Footer]                                                    │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3 id="56-contact">5.6 联系我们页（Contact）</h3>
+<pre class="codehilite"><code>┌─────────────────────────────────────────────────────────────┐
+│  [固定导航栏]                                                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ┌──────────────────────┐  ┌──────────────────────┐         │
+│  │                      │  │  联系我们              │         │
+│  │   [地图 / 图片]       │  │                       │         │
+│  │                      │  │  姓名 *                │         │
+│  │   电话：xxx           │  │  ┌──────────────────┐ │         │
+│  │   邮箱：xxx           │  │  │                  │ │         │
+│  │   地址：xxx           │  │  └──────────────────┘ │         │
+│  │                      │  │  邮箱 *                │         │
+│  │   [微信二维码]        │  │  ┌──────────────────┐ │         │
+│  │                      │  │  │                  │ │         │
+│  │                      │  │  └──────────────────┘ │         │
+│  │                      │  │  需求描述               │         │
+│  │                      │  │  ┌──────────────────┐ │         │
+│  │                      │  │  │                  │ │         │
+│  │                      │  │  │                  │ │         │
+│  │                      │  │  └──────────────────┘ │         │
+│  │                      │  │                       │         │
+│  │                      │  │     [ 发送 ]          │         │
+│  └──────────────────────┘  └──────────────────────┘         │
+│                                                              │
+├─────────────────────────────────────────────────────────────┤
+│  [Footer]                                                    │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3 id="57-cms">5.7 CMS 后台布局</h3>
+<pre class="codehilite"><code>┌───────┬──────────────────────────────────────────────────────┐
+│       │  顶部栏：[面包屑]                    [管理员] [退出]    │
+├───────┼──────────────────────────────────────────────────────┤
+│       │                                                      │
+│  侧   │  ┌────────────────────────────────────────────────┐  │
+│  边   │  │  内容管理                                       │  │
+│  导   │  │                                                │  │
+│  航   │  │  ┌─ 作品管理 ────────────────────────────────┐ │  │
+│       │  │  │                                            │  │
+│  ◆ 仪表盘│  │  │  [新建作品]    分类：[全部 ▾]  搜索：[___]  │ │  │
+│  ◆ 作品  │  │  │                                            │  │
+│    管理  │  │  │  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐    │ │  │
+│  ◆ 合作  │  │  │  │封面图 │ │封面图 │ │封面图 │ │封面图 │    │ │  │
+│    伙伴  │  │  │  │作品名 │ │作品名 │ │作品名 │ │作品名 │    │ │  │
+│  ◆ 留言  │  │  │  │画册   │ │易拉宝 │ │画册   │ │易拉宝 │    │ │  │
+│    管理  │  │  │  │已发布 │ │草稿   │ │已发布 │ │已发布 │    │ │  │
+│  ◆ 公司  │  │  │  │[编辑] │ │[编辑] │ │[编辑] │ │[编辑] │    │ │  │
+│    信息  │  │  │  │[删除] │ │[删除] │ │[删除] │ │[删除] │    │ │  │
+│  ◆ 系统  │  │  │  └──────┘ └──────┘ └──────┘ └──────┘    │ │  │
+│    设置  │  │  │                                            │  │
+│       │  │  │  « 1  2  3  4  5 »                           │ │  │
+│       │  │  └────────────────────────────────────────────┘ │  │
+│       │  └────────────────────────────────────────────────┘  │
+└───────┴──────────────────────────────────────────────────────┘
+</code></pre>
+
+<p><strong>新建/编辑作品弹窗</strong>：</p>
+<pre class="codehilite"><code>┌──────────────────────────────────────────────────────────────┐
+│  新建作品                                              [ × ]  │
+├──────────────────────────────────────────────────────────────┤
+│                                                               │
+│  作品名称 *                                                   │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │                                                        │  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                               │
+│  分类 *                                                       │
+│  ( ○ 画册设计    ○ 易拉宝设计 )                                │
+│                                                               │
+│  封面图 *                                                     │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │              [ + 点击上传或拖拽图片至此 ]                  │  │
+│  │              建议尺寸 800×600，支持 JPG/PNG/WebP          │  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                               │
+│  详情图组                                                     │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────────────┐                 │
+│  │ img1 │ │ img2 │ │ img3 │ │   + 添加图片  │                 │
+│  │ [删] │ │ [删] │ │ [删] │ │              │                 │
+│  └──────┘ └──────┘ └──────┘ └──────────────┘                 │
+│  可拖拽排序                                                    │
+│                                                               │
+│  设计说明                                                     │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │                                                        │  │
+│  │                                                        │  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                               │
+│  排序权重                                                     │
+│  ┌──────────┐  数字越大越靠前，默认 0                          │
+│  │    0     │                                                │
+│  └──────────┘                                                │
+│                                                               │
+│  状态                                                         │
+│  ( ○ 草稿    ● 已发布 )                                       │
+│                                                               │
+├──────────────────────────────────────────────────────────────┤
+│                              [ 取消 ]    [ 保存草稿 ]    [ 发布 ] │
+└──────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<hr />
+<h2 id="6">6. 核心交互设计</h2>
+<h3 id="61">6.1 九宫格瀑布流展示</h3>
+<p><strong>布局方案</strong>：CSS Grid + 等高栅格（非纯瀑布流）</p>
+<blockquote>
+<p>选择等高栅格而非纯瀑布流的原因：作品封面图经过裁剪后统一比例展示，视觉更整齐，更符合极简主义调性。详情页展示原图比例。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">桌面端</th>
+<th style="text-align: left;">平板端</th>
+<th style="text-align: left;">移动端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">列数</td>
+<td style="text-align: left;">3 列</td>
+<td style="text-align: left;">2 列</td>
+<td style="text-align: left;">1 列</td>
+</tr>
+<tr>
+<td style="text-align: left;">卡片间距</td>
+<td style="text-align: left;">24px</td>
+<td style="text-align: left;">16px</td>
+<td style="text-align: left;">12px</td>
+</tr>
+<tr>
+<td style="text-align: left;">卡片宽高比</td>
+<td style="text-align: left;">4:3</td>
+<td style="text-align: left;">4:3</td>
+<td style="text-align: left;">4:3</td>
+</tr>
+<tr>
+<td style="text-align: left;">两侧留白</td>
+<td style="text-align: left;">120px</td>
+<td style="text-align: left;">40px</td>
+<td style="text-align: left;">20px</td>
+</tr>
+</tbody>
+</table>
+<pre class="codehilite"><code>桌面端布局（3列）：
+
+  ┌────────┐  24px  ┌────────┐  24px  ┌────────┐
+  │  4:3   │        │  4:3   │        │  4:3   │
+  │        │        │        │        │        │
+  └────────┘        └────────┘        └────────┘
+  ↑                                              ↑
+  120px                                         120px
+</code></pre>
+
+<p><strong>图片裁剪策略</strong>：<br />
+- 封面图上传后自动生成 3 种尺寸：<br />
+  - <strong>缩略图</strong>（thumbnail）：400×300，用于列表展示<br />
+  - <strong>中图</strong>（medium）：800×600，用于平板端<br />
+  - <strong>原图</strong>（original）：保持原始尺寸，用于详情页<br />
+- 前端通过 <code>&lt;img srcset&gt;</code> 和 <code>&lt;img sizes&gt;</code> 实现响应式图片加载<br />
+- 图片格式自动转换为 WebP（兼容性回退 JPG）</p>
+<h3 id="62-hover">6.2 作品卡片 Hover 交互</h3>
+<pre class="codehilite"><code>默认状态：                         Hover 状态：
+┌────────────┐                    ┌────────────┐
+│            │                    │  ╲ 半透明   │
+│            │                    │    遮罩     │
+│  封面图片   │         →         │            │
+│            │                    │  作品标题   │
+│            │                    │  画册设计   │
+│            │                    │  Brief...  │
+│            │                    │   → 查看详情 │
+└────────────┘                    └────────────┘
+  scale(1)                          scale(1.03)
+</code></pre>
+
+<p><strong>Hover 动画参数</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>transform: scale()</code></td>
+<td style="text-align: left;"><code>1 → 1.03</code></td>
+<td style="text-align: left;">图片轻微放大，300ms ease-out</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>overlay opacity</code></td>
+<td style="text-align: left;"><code>0 → 1</code></td>
+<td style="text-align: left;">遮罩淡入，200ms ease-out</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>overlay background</code></td>
+<td style="text-align: left;"><code>rgba(0,0,0,0.5)</code></td>
+<td style="text-align: left;">半透明黑色遮罩</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>text translate Y</code></td>
+<td style="text-align: left;"><code>20px → 0</code></td>
+<td style="text-align: left;">文字上滑，250ms ease-out delay 50ms</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cursor</code></td>
+<td style="text-align: left;"><code>pointer</code></td>
+<td style="text-align: left;">鼠标变为手型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>box-shadow</code></td>
+<td style="text-align: left;">hover 增强</td>
+<td style="text-align: left;"><code>0 12px 32px rgba(0,0,0,0.15)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>遮罩内文案结构</strong>：</p>
+<pre class="codehilite"><code>┌────────────────────┐
+│                    │
+│    作品标题         │  ← 18px / 600 weight / 白色
+│    画册设计         │  ← 13px / 400 / rgba(255,255,255,0.7)
+│                    │
+│    简介Brief...     │  ← 14px / 400 / rgba(255,255,255,0.8) / 2行截断
+│                    │
+│       → 查看详情    │  ← 13px / 500 / 白色 / 底部对齐
+│                    │
+└────────────────────┘
+</code></pre>
+
+<p><strong>移动端适配</strong>：移动端无 hover 事件，改为默认显示标题（底部渐变条），点击直接跳转详情页。</p>
+<h3 id="63">6.3 图片加载策略</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">策略</th>
+<th style="text-align: left;">实现</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">懒加载</td>
+<td style="text-align: left;"><code>loading="lazy"</code> + Intersection Observer</td>
+<td style="text-align: left;">进入视口前 200px 开始加载</td>
+</tr>
+<tr>
+<td style="text-align: left;">模糊占位</td>
+<td style="text-align: left;">LQIP（Low Quality Image Placeholder）</td>
+<td style="text-align: left;">先加载 20px 模糊缩略图，大图加载完成后淡入替换</td>
+</tr>
+<tr>
+<td style="text-align: left;">渐进显示</td>
+<td style="text-align: left;"><code>opacity: 0 → 1</code> transition 400ms</td>
+<td style="text-align: left;">图片 <code>onload</code> 后触发</td>
+</tr>
+<tr>
+<td style="text-align: left;">骨架屏</td>
+<td style="text-align: left;">灰色背景 + 闪烁动画</td>
+<td style="text-align: left;">图片未加载时显示骨架占位</td>
+</tr>
+<tr>
+<td style="text-align: left;">格式协商</td>
+<td style="text-align: left;"><code>&lt;picture&gt;</code> + <code>&lt;source type="image/webp"&gt;</code></td>
+<td style="text-align: left;">支持 WebP 的浏览器优先加载 WebP</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64">6.4 滚动动画</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">元素</th>
+<th style="text-align: left;">动画</th>
+<th style="text-align: left;">触发</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">首页 Hero 标题</td>
+<td style="text-align: left;"><code>fade-in + slide-up</code></td>
+<td style="text-align: left;">页面加载时</td>
+</tr>
+<tr>
+<td style="text-align: left;">精选作品卡片</td>
+<td style="text-align: left;"><code>fade-in + slide-up</code>，逐个延迟 100ms</td>
+<td style="text-align: left;">滚动进入视口</td>
+</tr>
+<tr>
+<td style="text-align: left;">核心数字</td>
+<td style="text-align: left;"><code>count-up</code> 从 0 滚动到目标值</td>
+<td style="text-align: left;">滚动进入视口</td>
+</tr>
+<tr>
+<td style="text-align: left;">服务领域卡片</td>
+<td style="text-align: left;"><code>fade-in + scale(0.95→1)</code></td>
+<td style="text-align: left;">滚动进入视口</td>
+</tr>
+<tr>
+<td style="text-align: left;">合作伙伴 Logo</td>
+<td style="text-align: left;">横向无限滚动</td>
+<td style="text-align: left;">始终滚动</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>所有动画遵循 <code>prefers-reduced-motion: reduce</code> 媒体查询，用户设置减少动画时直接显示无动画。</p>
+</blockquote>
+<hr />
+<h2 id="7-ui">7. UI 设计系统</h2>
+<h3 id="71">7.1 色彩系统</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">角色</th>
+<th style="text-align: left;">色值</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>主色 Primary</strong></td>
+<td style="text-align: left;"><code>#0A0A0A</code></td>
+<td style="text-align: left;">导航栏文字、主标题、主按钮背景</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>强调色 Accent</strong></td>
+<td style="text-align: left;"><code>#C9A961</code></td>
+<td style="text-align: left;">链接 hover、按钮 hover 边框、装饰线、分类高亮</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>背景色 Background</strong></td>
+<td style="text-align: left;"><code>#FFFFFF</code></td>
+<td style="text-align: left;">页面主背景</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>次背景色 Surface</strong></td>
+<td style="text-align: left;"><code>#F7F7F5</code></td>
+<td style="text-align: left;">卡片背景、Section 分隔区背景</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>正文色 Body</strong></td>
+<td style="text-align: left;"><code>#333333</code></td>
+<td style="text-align: left;">正文文字</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>次要文字 Secondary</strong></td>
+<td style="text-align: left;"><code>#999999</code></td>
+<td style="text-align: left;">辅助说明、日期、标签</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>边框色 Border</strong></td>
+<td style="text-align: left;"><code>#E5E5E5</code></td>
+<td style="text-align: left;">卡片边框、分割线</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>成功色 Success</strong></td>
+<td style="text-align: left;"><code>#52C41A</code></td>
+<td style="text-align: left;">CMS 操作成功提示</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>警告色 Warning</strong></td>
+<td style="text-align: left;"><code>#FAAD14</code></td>
+<td style="text-align: left;">CMS 警告提示</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>错误色 Error</strong></td>
+<td style="text-align: left;"><code>#FF4D4F</code></td>
+<td style="text-align: left;">CMS 错误提示、必填标记</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>遮罩色 Overlay</strong></td>
+<td style="text-align: left;"><code>rgba(0,0,0,0.5)</code></td>
+<td style="text-align: left;">Hover 遮罩</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>设计理念：黑白灰为主色调，金色（<code>#C9A961</code>）为点缀，传达高级、克制、专业的品牌调性。</p>
+</blockquote>
+<h3 id="72">7.2 字体系统</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">用途</th>
+<th style="text-align: left;">字体族</th>
+<th style="text-align: left;">回退</th>
+<th style="text-align: left;">字号</th>
+<th style="text-align: left;">字重</th>
+<th style="text-align: left;">行高</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">显示标题 Display</td>
+<td style="text-align: left;">Inter, PingFang SC</td>
+<td style="text-align: left;">-apple-system, sans-serif</td>
+<td style="text-align: left;">48-64px</td>
+<td style="text-align: left;">700</td>
+<td style="text-align: left;">1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">页面标题 H1</td>
+<td style="text-align: left;">Inter, PingFang SC</td>
+<td style="text-align: left;">sans-serif</td>
+<td style="text-align: left;">36-40px</td>
+<td style="text-align: left;">700</td>
+<td style="text-align: left;">1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">区块标题 H2</td>
+<td style="text-align: left;">Inter, PingFang SC</td>
+<td style="text-align: left;">sans-serif</td>
+<td style="text-align: left;">28-32px</td>
+<td style="text-align: left;">600</td>
+<td style="text-align: left;">1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">卡片标题 H3</td>
+<td style="text-align: left;">Inter, PingFang SC</td>
+<td style="text-align: left;">sans-serif</td>
+<td style="text-align: left;">18-20px</td>
+<td style="text-align: left;">600</td>
+<td style="text-align: left;">1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">正文 Body</td>
+<td style="text-align: left;">Inter, PingFang SC</td>
+<td style="text-align: left;">sans-serif</td>
+<td style="text-align: left;">14-16px</td>
+<td style="text-align: left;">400</td>
+<td style="text-align: left;">1.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">辅助文字 Caption</td>
+<td style="text-align: left;">Inter, PingFang SC</td>
+<td style="text-align: left;">sans-serif</td>
+<td style="text-align: left;">12-13px</td>
+<td style="text-align: left;">400</td>
+<td style="text-align: left;">1.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>字体加载</strong>：<br />
+- 使用 <code>font-display: swap</code> 避免 FOIT（Flash of Invisible Text）<br />
+- 中文字体使用系统字体 <code>PingFang SC</code>（macOS）/ <code>Microsoft YaHei</code>（Windows），不额外加载中文字体文件<br />
+- 英文字体 Inter 通过 Google Fonts 或本地托管加载（仅 woff2 格式）</p>
+<h3 id="73">7.3 间距系统</h3>
+<p>采用 <strong>8px 基准网格</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Token</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>xs</code></td>
+<td style="text-align: left;">4px</td>
+<td style="text-align: left;">图标与文字间距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sm</code></td>
+<td style="text-align: left;">8px</td>
+<td style="text-align: left;">紧凑元素间距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>md</code></td>
+<td style="text-align: left;">16px</td>
+<td style="text-align: left;">卡片内边距、列表项间距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lg</code></td>
+<td style="text-align: left;">24px</td>
+<td style="text-align: left;">卡片间距、Section 内元素间距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>xl</code></td>
+<td style="text-align: left;">32px</td>
+<td style="text-align: left;">Section 上下间距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>2xl</code></td>
+<td style="text-align: left;">48px</td>
+<td style="text-align: left;">大块间距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>3xl</code></td>
+<td style="text-align: left;">64px</td>
+<td style="text-align: left;">Section 间距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>4xl</code></td>
+<td style="text-align: left;">96px</td>
+<td style="text-align: left;">首页 Hero 区上下间距</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74">7.4 栅格系统</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">桌面端 (≥1200px)</th>
+<th style="text-align: left;">平板端 (768-1199px)</th>
+<th style="text-align: left;">移动端 (&lt;768px)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">最大宽度</td>
+<td style="text-align: left;">1200px</td>
+<td style="text-align: left;">100% - 80px</td>
+<td style="text-align: left;">100% - 40px</td>
+</tr>
+<tr>
+<td style="text-align: left;">列数</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">列间距</td>
+<td style="text-align: left;">24px</td>
+<td style="text-align: left;">16px</td>
+<td style="text-align: left;">16px</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75">7.5 阴影与圆角</h3>
+<p><strong>阴影</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Token</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>shadow-sm</code></td>
+<td style="text-align: left;"><code>0 2px 8px rgba(0,0,0,0.04)</code></td>
+<td style="text-align: left;">卡片默认</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>shadow-md</code></td>
+<td style="text-align: left;"><code>0 4px 16px rgba(0,0,0,0.08)</code></td>
+<td style="text-align: left;">卡片 hover</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>shadow-lg</code></td>
+<td style="text-align: left;"><code>0 12px 32px rgba(0,0,0,0.15)</code></td>
+<td style="text-align: left;">弹窗、下拉菜单</td>
+</tr>
+</tbody>
+</table>
+<p><strong>圆角</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Token</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>radius-sm</code></td>
+<td style="text-align: left;">4px</td>
+<td style="text-align: left;">按钮、输入框</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>radius-md</code></td>
+<td style="text-align: left;">8px</td>
+<td style="text-align: left;">卡片</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>radius-lg</code></td>
+<td style="text-align: left;">12px</td>
+<td style="text-align: left;">弹窗</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>radius-full</code></td>
+<td style="text-align: left;">9999px</td>
+<td style="text-align: left;">圆形头像、标签</td>
+</tr>
+</tbody>
+</table>
+<h3 id="76">7.6 响应式断点</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">断点名称</th>
+<th style="text-align: left;">宽度</th>
+<th style="text-align: left;">对应设备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>xs</code></td>
+<td style="text-align: left;">&lt; 768px</td>
+<td style="text-align: left;">手机竖屏</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sm</code></td>
+<td style="text-align: left;">≥ 768px</td>
+<td style="text-align: left;">平板竖屏</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>md</code></td>
+<td style="text-align: left;">≥ 992px</td>
+<td style="text-align: left;">平板横屏 / 小笔记本</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lg</code></td>
+<td style="text-align: left;">≥ 1200px</td>
+<td style="text-align: left;">桌面显示器</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>xl</code></td>
+<td style="text-align: left;">≥ 1600px</td>
+<td style="text-align: left;">大屏显示器</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8">8. 字段定义与数据库设计</h2>
+<h3 id="81-t_portfolio">8.1 作品表（t_portfolio）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">列名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">可空</th>
+<th style="text-align: left;">默认值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">自增</td>
+<td style="text-align: left;">主键</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">作品名称</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>category</code></td>
+<td style="text-align: left;">VARCHAR(20)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">分类：<code>album</code>（画册设计）/ <code>rollup</code>（易拉宝设计）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cover_image</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">封面图 URL（存储 CDN 路径）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cover_image_thumb</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">封面缩略图 URL（400×300）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cover_image_medium</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">封面中图 URL（800×600）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>brief</code></td>
+<td style="text-align: left;">VARCHAR(200)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">作品简介（Hover 显示，≤100 字）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>description</code></td>
+<td style="text-align: left;">TEXT</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">设计说明（详情页展示）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;">TINYINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">状态：0=草稿, 1=已发布</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_featured</code></td>
+<td style="text-align: left;">TINYINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">是否精选：0=否, 1=是（首页展示）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sort</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">排序权重（越大越靠前）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>publish_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">发布时间（发布时写入）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>view_count</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">浏览次数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>creator</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">创建人</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>create_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">创建时间</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>updater</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">更新人</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>update_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">更新时间</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_deleted</code></td>
+<td style="text-align: left;">TINYINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">逻辑删除</td>
+</tr>
+</tbody>
+</table>
+<p><strong>索引</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">索引名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>idx_portfolio_category_status</code></td>
+<td style="text-align: left;">普通</td>
+<td style="text-align: left;"><code>category, status, is_deleted</code></td>
+<td style="text-align: left;">按分类查询已发布作品</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>idx_portfolio_featured</code></td>
+<td style="text-align: left;">普通</td>
+<td style="text-align: left;"><code>is_featured, status, sort</code></td>
+<td style="text-align: left;">首页精选作品</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>idx_portfolio_publish_time</code></td>
+<td style="text-align: left;">普通</td>
+<td style="text-align: left;"><code>publish_time</code></td>
+<td style="text-align: left;">按发布时间排序</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-t_portfolio_image">8.2 作品图片表（t_portfolio_image）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">列名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">可空</th>
+<th style="text-align: left;">默认值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">自增</td>
+<td style="text-align: left;">主键</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>portfolio_id</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">关联作品 ID</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>image_url</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">图片 URL（原图）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>image_thumb</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">缩略图 URL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sort</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">排序（详情页展示顺序）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>create_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">创建时间</td>
+</tr>
+</tbody>
+</table>
+<p><strong>索引</strong>：<code>idx_image_portfolio_id</code>（<code>portfolio_id, sort</code>）</p>
+<h3 id="83-t_partner">8.3 合作伙伴表（t_partner）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">列名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">可空</th>
+<th style="text-align: left;">默认值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">自增</td>
+<td style="text-align: left;">主键</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">合作伙伴名称</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>logo_url</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Logo 图片 URL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>website</code></td>
+<td style="text-align: left;">VARCHAR(200)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">官网链接</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sort</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">排序权重</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_deleted</code></td>
+<td style="text-align: left;">TINYINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">逻辑删除</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>create_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">创建时间</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>update_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">更新时间</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-t_company_info">8.4 公司信息表（t_company_info）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">列名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">可空</th>
+<th style="text-align: left;">默认值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">自增</td>
+<td style="text-align: left;">主键</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>company_name</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">公司名称</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>intro</code></td>
+<td style="text-align: left;">TEXT</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">公司简介</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>phone</code></td>
+<td style="text-align: left;">VARCHAR(20)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">联系电话</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>email</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">联系邮箱</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>address</code></td>
+<td style="text-align: left;">VARCHAR(200)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">公司地址</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wechat_qrcode</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">微信二维码图片 URL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hero_image</code></td>
+<td style="text-align: left;">VARCHAR(500)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">首页 Hero 区背景图 URL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hero_title</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">首页 Hero 区标题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hero_subtitle</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">首页 Hero 区副标题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>update_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">更新时间</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>单行表，仅 <code>id = 1</code> 一条记录，通过 UPDATE 维护。</p>
+</blockquote>
+<h3 id="85-t_contact_message">8.5 联系留言表（t_contact_message）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">列名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">可空</th>
+<th style="text-align: left;">默认值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;">BIGINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">自增</td>
+<td style="text-align: left;">主键</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">联系人姓名</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>email</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">联系邮箱</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>message</code></td>
+<td style="text-align: left;">TEXT</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">需求描述</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_read</code></td>
+<td style="text-align: left;">TINYINT</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">是否已读：0=未读, 1=已读</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>create_time</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">创建时间</td>
+</tr>
+</tbody>
+</table>
+<p><strong>索引</strong>：<code>idx_message_is_read_create</code>（<code>is_read, create_time</code>）</p>
+<hr />
+<h2 id="9">9. 接口设计 — 前台</h2>
+<blockquote>
+<p>所有前台接口无需登录鉴权，返回体统一 <code>Result&lt;T&gt;</code>。</p>
+</blockquote>
+<h3 id="91">9.1 首页聚合数据</h3>
+<pre class="codehilite"><code>GET /api/v1/site/home
+</code></pre>
+
+<p><strong>响应体</strong>：</p>
+<pre class="codehilite"><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;hero&quot;: {
+      &quot;title&quot;: &quot;以设计驱动品牌价值&quot;,
+      &quot;subtitle&quot;: &quot;Brand by Design&quot;,
+      &quot;image&quot;: &quot;https://cdn.example.com/hero/banner.webp&quot;
+    },
+    &quot;featuredWorks&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;title&quot;: &quot;XX品牌年度画册&quot;,
+        &quot;category&quot;: &quot;album&quot;,
+        &quot;coverThumb&quot;: &quot;https://cdn.example.com/portfolio/1/thumb.webp&quot;,
+        &quot;coverMedium&quot;: &quot;https://cdn.example.com/portfolio/1/medium.webp&quot;,
+        &quot;brief&quot;: &quot;极简排版风格的企业年度画册设计&quot;
+      }
+    ],
+    &quot;partners&quot;: [
+      { &quot;id&quot;: 1, &quot;name&quot;: &quot;客户A&quot;, &quot;logoUrl&quot;: &quot;https://cdn.example.com/partners/1.webp&quot; }
+    ]
+  }
+}
+</code></pre>
+
+<h3 id="92">9.2 作品列表（分页 + 分类过滤）</h3>
+<pre class="codehilite"><code>GET /api/v1/portfolio?category=album&amp;pageNum=1&amp;pageSize=12
+</code></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">必填</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>category</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;"><code>album</code> / <code>rollup</code>，不传=全部</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pageNum</code></td>
+<td style="text-align: left;">int</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">默认 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pageSize</code></td>
+<td style="text-align: left;">int</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">默认 12，上限 24</td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应体</strong>：</p>
+<pre class="codehilite"><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;list&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;title&quot;: &quot;XX品牌年度画册&quot;,
+        &quot;category&quot;: &quot;album&quot;,
+        &quot;coverThumb&quot;: &quot;https://cdn.example.com/portfolio/1/thumb.webp&quot;,
+        &quot;coverMedium&quot;: &quot;https://cdn.example.com/portfolio/1/medium.webp&quot;,
+        &quot;brief&quot;: &quot;极简排版风格的企业年度画册设计&quot;
+      }
+    ],
+    &quot;total&quot;: 36,
+    &quot;pageNum&quot;: 1,
+    &quot;pageSize&quot;: 12,
+    &quot;hasMore&quot;: true
+  }
+}
+</code></pre>
+
+<h3 id="93">9.3 作品详情</h3>
+<pre class="codehilite"><code>GET /api/v1/portfolio/{id}
+</code></pre>
+
+<p><strong>响应体</strong>：</p>
+<pre class="codehilite"><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;XX品牌年度画册&quot;,
+    &quot;category&quot;: &quot;album&quot;,
+    &quot;categoryLabel&quot;: &quot;画册设计&quot;,
+    &quot;description&quot;: &quot;本作品为 XX 品牌年度画册设计，采用极简排版风格...&quot;,
+    &quot;publishTime&quot;: &quot;2026-07-10 14:30:00&quot;,
+    &quot;images&quot;: [
+      { &quot;imageUrl&quot;: &quot;https://cdn.example.com/portfolio/1/detail/1.webp&quot;, &quot;sort&quot;: 0 },
+      { &quot;imageUrl&quot;: &quot;https://cdn.example.com/portfolio/1/detail/2.webp&quot;, &quot;sort&quot;: 1 }
+    ],
+    &quot;prevWork&quot;: { &quot;id&quot;: 0, &quot;title&quot;: &quot;已是最早&quot; },
+    &quot;nextWork&quot;: { &quot;id&quot;: 2, &quot;title&quot;: &quot;YY品牌易拉宝设计&quot; },
+    &quot;relatedWorks&quot;: [
+      { &quot;id&quot;: 3, &quot;title&quot;: &quot;ZZ品牌画册&quot;, &quot;coverThumb&quot;: &quot;...&quot; }
+    ]
+  }
+}
+</code></pre>
+
+<h3 id="94">9.4 合作伙伴列表</h3>
+<pre class="codehilite"><code>GET /api/v1/partners
+</code></pre>
+
+<h3 id="95">9.5 公司信息</h3>
+<pre class="codehilite"><code>GET /api/v1/site/company
+</code></pre>
+
+<h3 id="96">9.6 提交联系留言</h3>
+<pre class="codehilite"><code>POST /api/v1/contact
+</code></pre>
+
+<pre class="codehilite"><code class="language-json">{
+  &quot;name&quot;: &quot;张三&quot;,
+  &quot;email&quot;: &quot;zhangsan@example.com&quot;,
+  &quot;message&quot;: &quot;想了解一下画册设计的报价和周期。&quot;
+}
+</code></pre>
+
+<h3 id="97-cdn-url">9.7 图片上传（CDN 预签名 URL）</h3>
+<pre class="codehilite"><code>POST /api/v1/upload/presign
+</code></pre>
+
+<pre class="codehilite"><code class="language-json">{
+  &quot;filename&quot;: &quot;cover.jpg&quot;,
+  &quot;contentType&quot;: &quot;image/jpeg&quot;
+}
+</code></pre>
+
+<p><strong>响应</strong>：</p>
+<pre class="codehilite"><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;uploadUrl&quot;: &quot;https://cdn.example.com/upload/xxxxx&quot;,
+    &quot;accessUrl&quot;: &quot;https://cdn.example.com/portfolio/xxxxx.jpg&quot;
+  }
+}
+</code></pre>
+
+<blockquote>
+<p>前端拿到 <code>uploadUrl</code> 后直接 PUT 文件到 CDN，上传完成后用 <code>accessUrl</code> 作为图片地址提交。</p>
+</blockquote>
+<hr />
+<h2 id="10-cms">10. 接口设计 — CMS 后台</h2>
+<blockquote>
+<p>所有 CMS 接口需登录鉴权（<code>@PreAuthorize</code>），返回体统一 <code>Result&lt;T&gt;</code>。</p>
+</blockquote>
+<h3 id="101-crud">10.1 作品 CRUD</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">路径</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">作品列表</td>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/v1/cms/portfolio?pageNum=1&amp;pageSize=10&amp;category=&amp;status=</code></td>
+<td style="text-align: left;">含草稿</td>
+</tr>
+<tr>
+<td style="text-align: left;">新建作品</td>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;"><code>/api/v1/cms/portfolio</code></td>
+<td style="text-align: left;">含封面图、详情图组、设计说明</td>
+</tr>
+<tr>
+<td style="text-align: left;">编辑作品</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;"><code>/api/v1/cms/portfolio/{id}</code></td>
+<td style="text-align: left;">全量更新</td>
+</tr>
+<tr>
+<td style="text-align: left;">删除作品</td>
+<td style="text-align: left;">DELETE</td>
+<td style="text-align: left;"><code>/api/v1/cms/portfolio/{id}</code></td>
+<td style="text-align: left;">逻辑删除</td>
+</tr>
+<tr>
+<td style="text-align: left;">发布/下架</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;"><code>/api/v1/cms/portfolio/{id}/status</code></td>
+<td style="text-align: left;"><code>{"status": 1}</code> 发布 / <code>{"status": 0}</code> 下架为草稿</td>
+</tr>
+<tr>
+<td style="text-align: left;">设为精选</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;"><code>/api/v1/cms/portfolio/{id}/featured</code></td>
+<td style="text-align: left;"><code>{"isFeatured": 1}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">调整排序</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;"><code>/api/v1/cms/portfolio/{id}/sort</code></td>
+<td style="text-align: left;"><code>{"sort": 100}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-crud">10.2 合作伙伴 CRUD</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">列表</td>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/v1/cms/partners</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">新建</td>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;"><code>/api/v1/cms/partners</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">编辑</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;"><code>/api/v1/cms/partners/{id}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">删除</td>
+<td style="text-align: left;">DELETE</td>
+<td style="text-align: left;"><code>/api/v1/cms/partners/{id}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="103">10.3 留言管理</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">留言列表</td>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/v1/cms/messages?pageNum=1&amp;pageSize=10&amp;isRead=</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">标记已读</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;"><code>/api/v1/cms/messages/{id}/read</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">删除留言</td>
+<td style="text-align: left;">DELETE</td>
+<td style="text-align: left;"><code>/api/v1/cms/messages/{id}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="104">10.4 公司信息</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">查询</td>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/v1/cms/company</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">更新</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;"><code>/api/v1/cms/company</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-cms">11. CMS 后台功能</h2>
+<h3 id="111">11.1 作品管理</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">功能</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">作品列表</td>
+<td style="text-align: left;">分页展示，支持按分类/状态筛选、关键词搜索；卡片式布局显示封面缩略图</td>
+</tr>
+<tr>
+<td style="text-align: left;">新建作品</td>
+<td style="text-align: left;">弹窗表单：名称、分类、封面图上传、详情图组上传（多图+拖拽排序）、设计说明、排序权重、状态</td>
+</tr>
+<tr>
+<td style="text-align: left;">编辑作品</td>
+<td style="text-align: left;">同新建，回填数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">发布/下架</td>
+<td style="text-align: left;">列表中直接切换状态，发布时写入 <code>publish_time</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">设为精选</td>
+<td style="text-align: left;">列表中直接切换，精选作品展示在首页</td>
+</tr>
+<tr>
+<td style="text-align: left;">删除作品</td>
+<td style="text-align: left;">二次确认弹窗「确认删除该作品？删除后不可恢复」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>图片上传处理流程</strong>：</p>
+<pre class="codehilite"><code>1. CMS 选择图片文件
+2. 前端校验：格式(JPG/PNG/WebP)、大小(≤10MB)
+3. 请求后端获取 CDN 预签名上传 URL
+4. 前端直接 PUT 到 CDN
+5. 上传成功后，后端异步处理：
+   a. 生成缩略图(400×300) — 用于列表展示
+   b. 生成中图(800×600) — 用于平板端
+   c. 转换为 WebP 格式
+   d. 压缩原图(质量 85%)
+6. 返回处理后的图片 URL 集合
+7. 前端显示上传成功，预览图片
+</code></pre>
+
+<h3 id="112">11.2 合作伙伴管理</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">功能</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">列表</td>
+<td style="text-align: left;">表格展示：Logo、名称、官网链接、排序</td>
+</tr>
+<tr>
+<td style="text-align: left;">新建/编辑</td>
+<td style="text-align: left;">表单：名称、Logo 上传、官网链接、排序权重</td>
+</tr>
+<tr>
+<td style="text-align: left;">删除</td>
+<td style="text-align: left;">逻辑删除</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113">11.3 留言管理</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">功能</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">列表</td>
+<td style="text-align: left;">表格展示：姓名、邮箱、留言内容、时间、已读状态</td>
+</tr>
+<tr>
+<td style="text-align: left;">标记已读</td>
+<td style="text-align: left;">单条/批量标记</td>
+</tr>
+<tr>
+<td style="text-align: left;">删除</td>
+<td style="text-align: left;">逻辑删除</td>
+</tr>
+</tbody>
+</table>
+<h3 id="114">11.4 公司信息</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">功能</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">表单维护</td>
+<td style="text-align: left;">公司名称、简介、电话、邮箱、地址、微信二维码、首页 Hero 配置</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12">12. 校验规则</h2>
+<h3 id="121">12.1 前台校验</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">校验项</th>
+<th style="text-align: left;">触发时机</th>
+<th style="text-align: left;">规则</th>
+<th style="text-align: left;">失败提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">留言-姓名</td>
+<td style="text-align: left;">提交时</td>
+<td style="text-align: left;">非空，2-50 字符</td>
+<td style="text-align: left;">「请输入 2-50 字符的姓名」</td>
+</tr>
+<tr>
+<td style="text-align: left;">留言-邮箱</td>
+<td style="text-align: left;">提交时</td>
+<td style="text-align: left;">非空，邮箱格式</td>
+<td style="text-align: left;">「请输入有效的邮箱地址」</td>
+</tr>
+<tr>
+<td style="text-align: left;">留言-描述</td>
+<td style="text-align: left;">提交时</td>
+<td style="text-align: left;">≤500 字符</td>
+<td style="text-align: left;">「需求描述不超过 500 字符」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122-cms">12.2 CMS 校验</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">校验项</th>
+<th style="text-align: left;">触发时机</th>
+<th style="text-align: left;">规则</th>
+<th style="text-align: left;">失败提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">作品-名称</td>
+<td style="text-align: left;">保存/发布时</td>
+<td style="text-align: left;">非空，2-100 字符</td>
+<td style="text-align: left;">「作品名称需为 2-100 字符」</td>
+</tr>
+<tr>
+<td style="text-align: left;">作品-分类</td>
+<td style="text-align: left;">保存/发布时</td>
+<td style="text-align: left;">必选 <code>album</code> 或 <code>rollup</code></td>
+<td style="text-align: left;">「请选择作品分类」</td>
+</tr>
+<tr>
+<td style="text-align: left;">作品-封面图</td>
+<td style="text-align: left;">发布时</td>
+<td style="text-align: left;">必填</td>
+<td style="text-align: left;">「请上传封面图」</td>
+</tr>
+<tr>
+<td style="text-align: left;">作品-简介</td>
+<td style="text-align: left;">发布时</td>
+<td style="text-align: left;">≤200 字符</td>
+<td style="text-align: left;">「简介不超过 200 字符」</td>
+</tr>
+<tr>
+<td style="text-align: left;">图片上传-格式</td>
+<td style="text-align: left;">上传时</td>
+<td style="text-align: left;">JPG/PNG/WebP</td>
+<td style="text-align: left;">「仅支持 JPG、PNG、WebP 格式」</td>
+</tr>
+<tr>
+<td style="text-align: left;">图片上传-大小</td>
+<td style="text-align: left;">上传时</td>
+<td style="text-align: left;">≤10MB</td>
+<td style="text-align: left;">「图片大小不能超过 10MB」</td>
+</tr>
+<tr>
+<td style="text-align: left;">合作伙伴-名称</td>
+<td style="text-align: left;">保存时</td>
+<td style="text-align: left;">非空，2-100 字符</td>
+<td style="text-align: left;">「名称需为 2-100 字符」</td>
+</tr>
+<tr>
+<td style="text-align: left;">合作伙伴-Logo</td>
+<td style="text-align: left;">保存时</td>
+<td style="text-align: left;">必填</td>
+<td style="text-align: left;">「请上传 Logo 图片」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13">13. 验收标准</h2>
+<h3 id="_2">前台</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">编号</th>
+<th style="text-align: left;">验收项</th>
+<th style="text-align: left;">验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AC-01</td>
+<td style="text-align: left;">首页 Hero 区全屏展示，CTA 按钮可跳转作品列表</td>
+<td style="text-align: left;">访问首页，视觉检查 + 点击跳转</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-02</td>
+<td style="text-align: left;">首页精选作品九宫格 3 列展示，Hover 有放大+遮罩+标题效果</td>
+<td style="text-align: left;">鼠标悬停卡片，检查动画</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-03</td>
+<td style="text-align: left;">作品列表页支持「全部/画册设计/易拉宝设计」分类切换</td>
+<td style="text-align: left;">点击 Tab，列表即时过滤</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-04</td>
+<td style="text-align: left;">作品列表无限滚动加载，每页 12 条</td>
+<td style="text-align: left;">滚动到底部，自动加载下一页</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-05</td>
+<td style="text-align: left;">作品卡片 Hover 显示标题、分类、简介、查看详情</td>
+<td style="text-align: left;">鼠标悬停，遮罩内文案完整显示</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-06</td>
+<td style="text-align: left;">点击作品卡片跳转详情页，展示详情图组+设计说明</td>
+<td style="text-align: left;">点击卡片，验证详情页内容</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-07</td>
+<td style="text-align: left;">详情页底部显示同分类推荐作品（3 条）</td>
+<td style="text-align: left;">滚动到底部，检查推荐区</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-08</td>
+<td style="text-align: left;">合作伙伴页 Logo 等高栅格 4 列展示</td>
+<td style="text-align: left;">访问合作伙伴页，视觉检查</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-09</td>
+<td style="text-align: left;">联系我们页表单提交成功后提示「留言已提交，我们会尽快联系您」</td>
+<td style="text-align: left;">填写表单提交，检查提示</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-10</td>
+<td style="text-align: left;">移动端（375px）所有页面无横向滚动</td>
+<td style="text-align: left;">Chrome DevTools 移动端模拟</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-11</td>
+<td style="text-align: left;">图片懒加载正常工作，进入视口前不加载</td>
+<td style="text-align: left;">Network 面板检查图片请求时机</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-12</td>
+<td style="text-align: left;">首屏 LCP ≤ 2.0s</td>
+<td style="text-align: left;">Lighthouse 性能测试</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cms">CMS 后台</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">编号</th>
+<th style="text-align: left;">验收项</th>
+<th style="text-align: left;">验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AC-13</td>
+<td style="text-align: left;">新建作品，上传封面图+详情图组，保存为草稿</td>
+<td style="text-align: left;">CMS 新建作品，检查数据库记录</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-14</td>
+<td style="text-align: left;">草稿作品发布后，前台列表立即可见</td>
+<td style="text-align: left;">发布后刷新前台作品列表</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-15</td>
+<td style="text-align: left;">已发布作品下架后，前台列表不再显示</td>
+<td style="text-align: left;">下架后刷新前台作品列表</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-16</td>
+<td style="text-align: left;">图片上传后自动生成缩略图+中图+WebP 格式</td>
+<td style="text-align: left;">上传后检查 CDN 返回的图片变体</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-17</td>
+<td style="text-align: left;">详情图组支持拖拽排序</td>
+<td style="text-align: left;">在编辑弹窗中拖拽图片，保存后检查排序</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-18</td>
+<td style="text-align: left;">合作伙伴 CRUD 功能正常</td>
+<td style="text-align: left;">新建/编辑/删除，前台同步更新</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-19</td>
+<td style="text-align: left;">留言列表展示前台提交的留言，可标记已读</td>
+<td style="text-align: left;">前台提交留言 → CMS 查看并标记已读</td>
+</tr>
+<tr>
+<td style="text-align: left;">AC-20</td>
+<td style="text-align: left;">公司信息更新后，前台首页/Footer 同步更新</td>
+<td style="text-align: left;">CMS 修改公司信息 → 前台刷新验证</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14">14. 非功能性需求</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">首屏性能</td>
+<td style="text-align: left;">LCP ≤ 2.0s；FID ≤ 100ms；CLS ≤ 0.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">图片优化</td>
+<td style="text-align: left;">WebP 格式；缩略图 ≤ 50KB；中图 ≤ 150KB；详情图 ≤ 500KB</td>
+</tr>
+<tr>
+<td style="text-align: left;">CDN</td>
+<td style="text-align: left;">所有静态资源走 CDN；图片缓存 30 天；HTML 缓存 5 分钟</td>
+</tr>
+<tr>
+<td style="text-align: left;">SEO</td>
+<td style="text-align: left;">每页独立 title/description；作品详情页结构化数据（JSON-LD）；sitemap.xml 自动生成</td>
+</tr>
+<tr>
+<td style="text-align: left;">浏览器兼容</td>
+<td style="text-align: left;">Chrome 90+、Edge 90+、Firefox 88+、Safari 14+</td>
+</tr>
+<tr>
+<td style="text-align: left;">移动端</td>
+<td style="text-align: left;">核心页面（首页/作品列表/作品详情）在 375px 宽度下无横向滚动</td>
+</tr>
+<tr>
+<td style="text-align: left;">安全性</td>
+<td style="text-align: left;">留言表单 XSS 过滤 + 频率限制（同 IP 60 秒内 ≤ 3 次）；CMS 接口 JWT 鉴权</td>
+</tr>
+<tr>
+<td style="text-align: left;">可用性</td>
+<td style="text-align: left;">前台 99.9%；CMS 99.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">并发量</td>
+<td style="text-align: left;">前台峰值 QPS &lt; 100；CMS 同时在线 &lt; 10 人</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="15">15. 技术实现约束</h2>
+<h3 id="151">15.1 项目结构</h3>
+<pre class="codehilite"><code>brand-website/
+├── frontend/                    # 前台展示站点
+│   ├── src/
+│   │   ├── views/
+│   │   │   ├── home/            # 首页
+│   │   │   ├── about/           # 公司介绍
+│   │   │   ├── works/           # 作品列表 + 详情
+│   │   │   ├── partners/        # 合作伙伴
+│   │   │   └── contact/         # 联系我们
+│   │   ├── components/
+│   │   │   ├── layout/          # 导航、Footer
+│   │   │   ├── portfolio/       # 作品卡片、瀑布流
+│   │   │   └── common/          # 通用组件
+│   │   ├── api/                 # 接口封装
+│   │   ├── assets/              # 静态资源
+│   │   └── styles/              # 全局样式
+│   └── vite.config.ts
+│
+├── admin/                       # CMS 后台
+│   ├── src/
+│   │   ├── views/
+│   │   │   ├── works/           # 作品管理
+│   │   │   ├── partners/        # 合作伙伴管理
+│   │   │   ├── messages/        # 留言管理
+│   │   │   └── company/         # 公司信息
+│   │   └── components/
+│   └── vite.config.ts
+│
+└── backend/                     # 后端服务
+    └── brand-server/
+        ├── src/main/java/
+        │   └── com/brand/
+        │       ├── controller/
+        │       │   ├── SiteController.java       # 前台接口
+        │       │   ├── PortfolioController.java   # 作品接口
+        │       │   ├── PartnerController.java     # 合作伙伴接口
+        │       │   ├── ContactController.java     # 留言接口
+        │       │   └── cms/
+        │       │       ├── CmsPortfolioController.java
+        │       │       ├── CmsPartnerController.java
+        │       │       ├── CmsMessageController.java
+        │       │       └── CmsCompanyController.java
+        │       ├── service/
+        │       ├── dao/
+        │       ├── entity/
+        │       ├── dto/
+        │       └── vo/
+        └── src/main/resources/
+            └── mapper/
+                └── brand/
+                    ├── PortfolioDao.xml
+                    ├── PortfolioImageDao.xml
+                    ├── PartnerDao.xml
+                    ├── CompanyInfoDao.xml
+                    └── ContactMessageDao.xml
+</code></pre>
+
+<h3 id="152">15.2 技术选型</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层面</th>
+<th style="text-align: left;">选型</th>
+<th style="text-align: left;">版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">前端框架</td>
+<td style="text-align: left;">Vue 3 + TypeScript</td>
+<td style="text-align: left;">3.5 + 5.x</td>
+</tr>
+<tr>
+<td style="text-align: left;">构建工具</td>
+<td style="text-align: left;">Vite</td>
+<td style="text-align: left;">5.x</td>
+</tr>
+<tr>
+<td style="text-align: left;">UI 组件库（前台）</td>
+<td style="text-align: left;">无（纯自定义组件）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">UI 组件库（CMS）</td>
+<td style="text-align: left;">Element Plus</td>
+<td style="text-align: left;">2.x</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态管理</td>
+<td style="text-align: left;">Pinia</td>
+<td style="text-align: left;">2.x</td>
+</tr>
+<tr>
+<td style="text-align: left;">路由</td>
+<td style="text-align: left;">Vue Router</td>
+<td style="text-align: left;">4.x</td>
+</tr>
+<tr>
+<td style="text-align: left;">动画</td>
+<td style="text-align: left;">CSS Animation + Intersection Observer</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">后端框架</td>
+<td style="text-align: left;">Spring Boot</td>
+<td style="text-align: left;">3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ORM</td>
+<td style="text-align: left;">MyBatis-Plus</td>
+<td style="text-align: left;">3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">数据库</td>
+<td style="text-align: left;">MySQL</td>
+<td style="text-align: left;">8.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">图片存储</td>
+<td style="text-align: left;">腾讯云 COS / 阿里云 OSS</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">CDN</td>
+<td style="text-align: left;">云厂商 CDN</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">部署</td>
+<td style="text-align: left;">Docker + Nginx</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="153">15.3 图片处理服务</h3>
+<p>后端使用图片处理库（如 thumbnailator 或 imgscalr）在上传后异步生成多尺寸图片：</p>
+<pre class="codehilite"><code>原图 (用户上传)
+  ├── resize → 400×300 (cover)     → thumbnail
+  ├── resize → 800×600 (cover)     → medium  
+  ├── convert → WebP               → all variants
+  └── compress → quality 85%       → original
+</code></pre>
+
+<hr />
+<h2 id="16">16. 依赖与影响</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>前置依赖</strong></td>
+<td style="text-align: left;">域名 + SSL 证书；CDN 服务开通；云存储（COS/OSS）开通</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>数据库变更</strong></td>
+<td style="text-align: left;">新增 5 张表：<code>t_portfolio</code>、<code>t_portfolio_image</code>、<code>t_partner</code>、<code>t_company_info</code>、<code>t_contact_message</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>部署变更</strong></td>
+<td style="text-align: left;">前台 Nginx 静态部署；CMS 独立子域名部署；后端微服务部署</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第三方服务</strong></td>
+<td style="text-align: left;">CDN、对象存储、邮件服务（留言通知）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="17">17. 测试要点</h2>
+<h3 id="171">17.1 前台测试</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">验证点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">九宫格布局</td>
+<td style="text-align: left;">桌面 3 列 / 平板 2 列 / 移动 1 列正确切换</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hover 交互</td>
+<td style="text-align: left;">放大动画流畅，遮罩文案完整显示，动画时长符合预期</td>
+</tr>
+<tr>
+<td style="text-align: left;">分类切换</td>
+<td style="text-align: left;">点击 Tab 即时过滤，URL 参数同步更新</td>
+</tr>
+<tr>
+<td style="text-align: left;">无限滚动</td>
+<td style="text-align: left;">滚动到底部自动加载，无重复加载，无遗漏</td>
+</tr>
+<tr>
+<td style="text-align: left;">图片懒加载</td>
+<td style="text-align: left;">视口外图片不发请求，进入视口后加载</td>
+</tr>
+<tr>
+<td style="text-align: left;">空状态</td>
+<td style="text-align: left;">分类下无作品时显示空状态插画</td>
+</tr>
+<tr>
+<td style="text-align: left;">详情页</td>
+<td style="text-align: left;">图组按顺序展示，上下篇导航正确，推荐作品同分类</td>
+</tr>
+<tr>
+<td style="text-align: left;">联系表单</td>
+<td style="text-align: left;">校验失败逐项提示，提交成功后表单清空</td>
+</tr>
+<tr>
+<td style="text-align: left;">响应式</td>
+<td style="text-align: left;">375px / 768px / 1200px / 1600px 四档断点视觉正确</td>
+</tr>
+<tr>
+<td style="text-align: left;">性能</td>
+<td style="text-align: left;">Lighthouse 性能评分 ≥ 85</td>
+</tr>
+</tbody>
+</table>
+<h3 id="172-cms">17.2 CMS 测试</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">验证点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">作品 CRUD</td>
+<td style="text-align: left;">新建/编辑/删除/发布/下架全流程</td>
+</tr>
+<tr>
+<td style="text-align: left;">图片上传</td>
+<td style="text-align: left;">格式校验、大小校验、多图上传、拖拽排序</td>
+</tr>
+<tr>
+<td style="text-align: left;">图片处理</td>
+<td style="text-align: left;">上传后自动生成 3 种尺寸 + WebP</td>
+</tr>
+<tr>
+<td style="text-align: left;">精选设置</td>
+<td style="text-align: left;">设为精选后首页显示，取消后首页消失</td>
+</tr>
+<tr>
+<td style="text-align: left;">合作伙伴</td>
+<td style="text-align: left;">CRUD + 排序 + 前台同步</td>
+</tr>
+<tr>
+<td style="text-align: left;">留言管理</td>
+<td style="text-align: left;">列表/标记已读/删除</td>
+</tr>
+<tr>
+<td style="text-align: left;">公司信息</td>
+<td style="text-align: left;">更新后前台同步</td>
+</tr>
+<tr>
+<td style="text-align: left;">权限</td>
+<td style="text-align: left;">未登录访问 CMS 接口返回 401</td>
+</tr>
+</tbody>
+</table>
+<h3 id="173">17.3 边界测试</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">作品名称恰好 2 字</td>
+<td style="text-align: left;">保存成功</td>
+</tr>
+<tr>
+<td style="text-align: left;">作品名称恰好 100 字</td>
+<td style="text-align: left;">保存成功</td>
+</tr>
+<tr>
+<td style="text-align: left;">作品名称 101 字</td>
+<td style="text-align: left;">保存被拒</td>
+</tr>
+<tr>
+<td style="text-align: left;">简介 200 字</td>
+<td style="text-align: left;">保存成功</td>
+</tr>
+<tr>
+<td style="text-align: left;">简介 201 字</td>
+<td style="text-align: left;">保存被拒</td>
+</tr>
+<tr>
+<td style="text-align: left;">上传 11MB 图片</td>
+<td style="text-align: left;">上传被拒</td>
+</tr>
+<tr>
+<td style="text-align: left;">上传 GIF 图片</td>
+<td style="text-align: left;">上传被拒（不支持 GIF）</td>
+</tr>
+<tr>
+<td style="text-align: left;">删除作品后前台</td>
+<td style="text-align: left;">列表中不再显示该作品</td>
+</tr>
+<tr>
+<td style="text-align: left;">留言频率限制</td>
+<td style="text-align: left;">同 IP 60 秒内第 4 次提交被拒</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="18">18. 开放问题</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">编号</th>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Q-01</td>
+<td style="text-align: left;">是否需要支持视频作品展示？</td>
+<td style="text-align: left;">待确认</td>
+<td style="text-align: left;">当前仅支持图片，预留扩展</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q-02</td>
+<td style="text-align: left;">是否需要多语言支持（中/英）？</td>
+<td style="text-align: left;">待确认</td>
+<td style="text-align: left;">当前仅中文</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q-03</td>
+<td style="text-align: left;">留言是否需要邮件通知管理员？</td>
+<td style="text-align: left;">待确认</td>
+<td style="text-align: left;">建议开启，需配置邮件服务</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q-04</td>
+<td style="text-align: left;">首页 Hero 区是否使用视频背景？</td>
+<td style="text-align: left;">待确认</td>
+<td style="text-align: left;">视频背景影响首屏性能，建议用高质量静态图</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q-05</td>
+<td style="text-align: left;">作品是否需要统计浏览次数并展示？</td>
+<td style="text-align: left;">待确认</td>
+<td style="text-align: left;">已预留 <code>view_count</code> 字段</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q-06</td>
+<td style="text-align: left;">CMS 是否需要多用户角色和操作日志？</td>
+<td style="text-align: left;">待确认</td>
+<td style="text-align: left;">当前仅两个角色，建议开启操作日志</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="19">19. 变更记录</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">版本</th>
+<th style="text-align: left;">日期</th>
+<th style="text-align: left;">变更内容</th>
+<th style="text-align: left;">作者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1.0.0</td>
+<td style="text-align: left;">2026-07-15</td>
+<td style="text-align: left;">初始版本：站点结构、7 个页面线框图、九宫格瀑布流交互设计、UI 设计系统（色彩/字体/间距/栅格/阴影/断点）、5 张数据库表设计、前台 7 个 API + CMS 10+ 个 API、CMS 功能详述、图片处理流程、验收标准 20 项、测试要点</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+  </div>
+</div>
+
+<a href="#" class="back-to-top" id="backToTop" title="回到顶部">&uarr;</a>
+
+<script>
+  // Build TOC from headings
+  (function() {
+    const content = document.getElementById('content');
+    const headings = content.querySelectorAll('h1, h2, h3');
+    const toc = document.getElementById('toc');
+    headings.forEach(function(h, i) {
+      h.id = h.id || 'heading-' + i;
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      a.className = h.tagName.toLowerCase();
+      toc.appendChild(a);
+    });
+  })();
+
+  // Back to top
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', function() {
+    btn.className = 'back-to-top' + (window.scrollY > 400 ? ' visible' : '');
+  });
+</script>
+
+</body>
+</html>
