@@ -23,10 +23,8 @@
         <java.version>17</java.version>
         <mybatis-plus.version>3.5.7</mybatis-plus.version>
         <jjwt.version>0.12.6</jjwt.version>
-        <thumbnailator.version>0.4.24</thumbnailator.version>
-        <cos-sdk.version>5.10.5</cos-sdk.version>
+        <thumbnailator.version>0.4.14</thumbnailator.version>
         <knife4j.version>4.5.0</knife4j.version>
-        <logbook.version>2.20.0</logbook.version>
     </properties>
 
     <dependencies>
@@ -94,31 +92,21 @@
             <version>${thumbnailator.version}</version>
         </dependency>
 
-        <!-- Tencent Cloud COS -->
+        <!--
+        Tencent Cloud COS
+        实际部署时取消注释，需配置 COS_SECRET_ID, COS_SECRET_KEY 环境变量
         <dependency>
             <groupId>com.qcloud</groupId>
             <artifactId>cos_api</artifactId>
-            <version>${cos-sdk.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-log4j12</artifactId>
-                </exclusion>
-            </exclusions>
+            <version>5.9.9</version>
         </dependency>
+        -->
 
         <!-- Knife4j API Docs -->
         <dependency>
             <groupId>com.github.xiaoymin</groupId>
             <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
             <version>${knife4j.version}</version>
-        </dependency>
-
-        <!-- Logbook (HTTP logging) -->
-        <dependency>
-            <groupId>org.zalando</groupId>
-            <artifactId>logbook-spring-boot-starter</artifactId>
-            <version>${logbook.version}</version>
         </dependency>
 
         <!-- Lombok -->

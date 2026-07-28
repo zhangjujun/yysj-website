@@ -57,7 +57,7 @@ public final class RateLimitUtils {
             }
 
             // 记录本次访问
-            record.timestamps.add(now);
+            record.timestamps.put(now, true);
             record.count++;
             return false;
         }
