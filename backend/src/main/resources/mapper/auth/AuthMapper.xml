@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yysj.modules.cmsuser.dao.CmsUserDao">
+
+    <!-- 基础查询，不使用特殊SQL -->
+    <!-- MyBatis-Plus提供基础CRUD，本XML仅用于扩展复杂查询 -->
+
+</mapper>

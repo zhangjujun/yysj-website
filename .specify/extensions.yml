@@ -1,0 +1,57 @@
+installed:
+- ext
+- git
+settings:
+  auto_execute_hooks: true
+hooks:
+  before_constitution:
+  - extension: git
+    command: speckit.git.initialize
+    enabled: true
+    optional: false
+    prompt: Execute speckit.git.initialize?
+    description: Initialize Git repository before constitution setup
+    condition: null
+  before_specify:
+  - extension: git
+    command: speckit.git.feature
+    enabled: true
+    optional: false
+    prompt: Execute speckit.git.feature?
+    description: Create feature branch before specification
+    condition: null
+  - extension: ext
+    command: speckit.ext.feature-pick
+    enabled: true
+    optional: false
+    prompt: Execute speckit.ext.feature-pick?
+    description: Interactive feature picker when /speckit.specify is invoked without
+      args; respects user input when args provided
+    condition: null
+  before_plan:
+  - extension: ext
+    command: speckit.ext.sfmea-context
+    enabled: true
+    optional: false
+    prompt: Execute speckit.ext.sfmea-context?
+    description: Query SFMEA historical cases before /tc-plan and inject risk context
+      into the plan session
+    condition: null
+  after_specify:
+  - extension: ext
+    command: speckit.ext.post-specify
+    enabled: true
+    optional: false
+    prompt: Execute speckit.ext.post-specify?
+    description: Auto-inject Context References into spec.md and warn about residual
+      [NEEDS CLARIFICATION:] markers
+    condition: null
+  after_implement:
+  - extension: ext
+    command: speckit.ext.update-progress
+    enabled: true
+    optional: false
+    prompt: Execute speckit.ext.update-progress?
+    description: Update repo-root PROGRESS.md (focus feature, next steps) after /implement
+      completes
+    condition: null

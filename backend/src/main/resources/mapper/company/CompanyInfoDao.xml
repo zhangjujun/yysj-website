@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yysj.modules.company.dao.CompanyInfoDao">
+
+    <!--
+    公司信息表为单行配置表(id=1)
+    基础CRUD由MyBatis-Plus提供
+    注意: 禁止执行INSERT新增，应使用UPDATE更新
+    -->
+
+</mapper>

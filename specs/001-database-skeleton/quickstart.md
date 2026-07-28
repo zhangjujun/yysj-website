@@ -1,0 +1,235 @@
+# Quickstart: 数据库建模与基础架构骨架
+
+**Feature**: `001-database-skeleton` | **Created**: 2026-07-28
+
+---
+
+## 环境要求
+
+| 依赖 | 版本 | 说明 |
+|------|------|------|
+| JDK | 17+ | 推荐 Eclipse Temurin 17 |
+| Maven | 3.8+ | 构建工具 |
+| MySQL | 8.0+ | 主数据库，utf8mb4 字符集 |
+| 腾讯云 COS | - | 图片存储（如无，可本地模拟） |
+
+---
+
+## 启动前置条件
+
+### 1. 数据库初始化
+
+```bash
+# 登录 MySQL
+mysql -u root -p
+
+# 创建数据库
+CREATE DATABASE IF NOT EXISTS yysj_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+# 执行初始化脚本
+USE yysj_db;
+SOURCE /path/to/specs/001-database-skeleton/data-model.sql;
+```
+
+### 2. 环境变量配置
+
+```bash
+# JWT 密钥（必须设置，不可硬编码）
+export JWT_SECRET="your-256-bit-secret-key-here"
+
+# 数据库连接
+export DB_HOST="localhost"
+export DB_PORT="3306"
+export DB_NAME="yysj_db"
+export DB_USER="root"
+export DB_PASSWORD="your-password"
+
+# 腾讯云 COS 配置（如使用对象存储）
+export COS_SECRET_ID="your-secret-id"
+export COS_SECRET_KEY="your-secret-key"
+export COS_BUCKET="yysj-assets"
+export COS_REGION="ap-guangzhou"
+```
+
+### 3. 编译构建
+
+```bash
+cd backend
+mvn clean compile -DskipTests
+mvn install -DskipTests
+```
+
+---
+
+## 启动后端服务
+
+```bash
+cd backend
+# 开发环境启动
+mvn spring-boot:run
+
+# 或打包后启动
+java -Dfile.encoding=UTF-8 \
+     -DJWT_SECRET="$JWT_SECRET" \
+     -DCOS_SECRET_ID="$COS_SECRET_ID" \
+     -DCOS_SECRET_KEY="$COS_SECRET_KEY" \
+     -jar target/yysj-backend.jar
+```
+
+服务启动后：
+- API 文档: `http://localhost:8080/api/v1/doc.html` (Knife4j)
+- 健康检查: `http://localhost:8080/actuator/health`
+
+---
+
+## 验证接口
+
+### 验证1: CMS 登录
+
+```bash
+curl -X POST http://localhost:8080/api/v1/cms/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username": "admin", "password": "admin123"}'
+```
+
+**期望响应**:
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiJ9...",
+    "expiresIn": 604800
+  }
+}
+```
+
+### 验证2: JWT 鉴权（携带Token访问受保护接口）
+
+```bash
+curl -X GET http://localhost:8080/api/v1/cms/company \
+  -H "Authorization: Bearer <your-jwt-token>"
+```
+
+**期望响应** (有token, 已登录):
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": { ... }
+}
+```
+
+**期望响应** (无token或无效token):
+```json
+{
+  "code": 401,
+  "msg": "未登录或登录已过期",
+  "data": null
+}
+```
+
+### 验证3: 图片预签名URL
+
+```bash
+curl -X POST http://localhost:8080/api/v1/upload/presign \
+  -H "Authorization: Bearer <your-jwt-token>" \
+  -H "Content-Type: application/json" \
+  -d '{"filename": "cover.jpg", "contentType": "image/jpeg"}'
+```
+
+**期望响应**:
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "uploadUrl": "https://cos.ap-guangzhou...",
+    "accessUrl": "https://assets.yysj.com/xxx.jpg",
+    "expiresIn": 900
+  }
+}
+```
+
+### 验证4: XSS防护（留言提交）
+
+```bash
+curl -X POST http://localhost:8080/api/v1/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name": "测试", "email": "test@example.com", "message": "<script>alert(1)</script>"}'
+```
+
+**期望**: 数据库中 `message` 字段存储为转义后的 `&lt;script&gt;alert(1)&lt;/script&gt;`，前端展示时不会执行脚本。
+
+### 验证5: IP频率限制
+
+```bash
+# 同一IP在60秒内连续提交4次留言
+for i in 1 2 3 4; do
+  curl -X POST http://localhost:8080/api/v1/contact \
+    -H "Content-Type: application/json" \
+    -d '{"name": "测试", "email": "test@example.com", "message": "第'$i'次提交"}'
+done
+```
+
+**期望**: 第4次返回 HTTP 429
+```json
+{
+  "code": 429,
+  "msg": "操作过于频繁，请稍后再试",
+  "data": null
+}
+```
+
+---
+
+## 项目结构概览
+
+```
+backend/
+├── src/main/java/com/yysj/
+│   ├── YysjApplication.java          # 启动类
+│   ├── config/                       # 配置类
+│   │   ├── CorsConfig.java           # CORS跨域（www.yysj.com, admin.yysj.com）
+│   │   ├── SecurityConfig.java       # Spring Security配置
+│   │   ├── JwtConfig.java            # JWT工具类
+│   │   └── ResultConfig.java         # 统一响应封装
+│   ├── common/                       # 公共组件
+│   │   ├── Result.java               # Result<T> 统一响应体
+│   │   ├── PageData.java             # 分页数据
+│   │   ├── BaseEntity.java           # 实体基类
+│   │   ├── BusinessException.java    # 业务异常
+│   │   └── GlobalExceptionHandler.java # 全局异常处理
+│   ├── modules/
+│   │   ├── auth/                     # CMS认证
+│   │   │   ├── AuthController.java
+│   │   │   ├── IAuthService.java
+│   │   │   └── AuthServiceImpl.java
+│   │   ├── upload/                   # 图片上传预签名
+│   │   │   ├── UploadController.java
+│   │   │   ├── IUploadService.java
+│   │   │   ├── UploadServiceImpl.java
+│   │   │   └── ImageProcessingTask.java # 异步图片处理
+│   │   ├── portfolio/                # 作品（FEAT-002）
+│   │   ├── partner/                  # 合作伙伴（FEAT-003）
+│   │   ├── contact/                  # 联系留言（FEAT-004/008）
+│   │   └── cmsuser/                  # CMS用户
+│   └── util/
+│       ├── HtmlUtils.java            # XSS转义
+│       └── RateLimitUtils.java       # IP频率限制（JVM内存实现）
+└── src/main/resources/
+    ├── application.yml               # 主配置
+    └── mapper/                       # MyBatis XML
+```
+
+---
+
+## 已知限制
+
+1. **图片处理失败不重试**: FEAT-001 阶段仅记录日志，FEAT-006 阶段前台对空缩略图做占位图降级
+2. **单机频率限制**: 使用 JVM 内存存储 IP 计数器，不支持集群部署。FEAT-001 阶段假设单机部署
+3. **CMS用户管理**: FEAT-001 仅提供登录，不提供用户增删改查界面
+
+---
+
+*Quickstart generated by /tc-plan Phase 1*
