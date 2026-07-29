@@ -22,9 +22,12 @@ public class Partner extends BaseEntity {
     /** 官网链接 */
     private String website;
 
-    /** 排序权重 */
+    /** 排序权重（值越大越靠前） */
     private Integer sort;
 
-    /** 逻辑删除: 0-正常, 1-已删除 */
-    private Integer isDeleted;
+    /** 创建人 */
+    private String createBy;
+
+    /** 更新人 */
+    private String updateBy;
 }
