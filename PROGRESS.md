@@ -1,33 +1,34 @@
 # 项目进度
 
 ## 项目快照
-- 一句话：品牌设计展示官网（Vue 3 SPA + Spring Boot 单体后端）
-- 当前里程碑：FEAT-001 基础骨架实现
+- 一句话：品牌官网 CMS + 前台展示系统（Spring Boot 3 + Vue 3）
+- 当前里程碑：批次1 CMS 模块（FEAT-002~005）
 
 ## feature 列表
 - FEAT-001 数据库建模与基础架构骨架 — 已完成
-- FEAT-002 作品管理CMS — 已完成
-- FEAT-003 合作伙伴管理 — 已完成
-- FEAT-004 留言管理 — 待启动
-- FEAT-005 公司信息管理 — 待启动
+- FEAT-002 作品管理 CMS — 已完成
+- FEAT-003 合作伙伴管理 CMS — 已完成
+- FEAT-004 留言管理 CMS — 已完成
+- FEAT-005 公司信息管理 CMS — 已完成
 - FEAT-006 前台作品展示 — 待启动
-- FEAT-007 前台首页聚合 — 待启动
-- FEAT-008 联系留言前台 — 待启动
+- FEAT-007 前台品牌页面 — 待启动
+- FEAT-008 联系留资与后台 — 待启动
 
 ## 当前进度
-- 焦点 feature：FEAT-003 合作伙伴管理
-- 做到哪一步：已合并到 003-partner-management 分支，FEAT-004 待启动
-- 最新提交：8b4aa61（FEAT-003 代码未提交）
-- 测试情况：FEAT-003 编译通过，代码已落地于 backend/src/main/java/com/yysj/modules/partner/
+- 焦点 feature：批次1 CMS 模块（FEAT-002~005 已全部完成）
+- 做到哪一步：FEAT-005 implement 完成
+- 最新提交：b663348
+- 测试情况：mvn compile 通过；FEAT-004/005 为纯后台 API，暂无单元测试
 
 ## 下一步
-- 提交 FEAT-003 代码：`git add` 后 `git commit`（分支 003-partner-management，FEAT-003 MVP 完成）
-- 可选：补充 FEAT-002/FEAT-003 单元测试
-- 可选：本地验证 FEAT-003 接口（需 MySQL 8.0，执行 V1+V3 migration）
+- 批次1 CMS 模块（FEAT-002~005）全部完成
+- 批次2（FEAT-006~008）待启动：前台展示模块
+- 可选：补充 FEAT-004/005 的单元测试
 
 ## 阻塞
 - 无
 
 ## 决策日志
-- 2026-07-29 FEAT-003 实现完成——CMS合作伙伴CRUD+前台公开列表，编译通过，backend/src/main/java/com/yysj/modules/partner/
-- 2026-07-29 FEAT-002 MVP 实现完成——CMS作品CRUD+前台列表/详情+图片处理骨架+COS删除骨架，编译通过
+- 2026-07-29 FEAT-004 实现于现有 contact 模块而非独立 message 模块——复用 FEAT-001 已创建的 ContactMessage Entity 和 ContactMessageDao，减少重复代码
+- 2026-07-29 FEAT-004 标记已读仅支持单条操作（不支持批量），删除无需详情页——Clarify 决议
+- 2026-07-29 FEAT-004 分页默认值：每页 10 条，最大不超过 100 条——Clarify 决议
