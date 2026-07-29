@@ -3,18 +3,19 @@ package com.yysj.modules.contact.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.yysj.common.BaseEntity;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.io.Serial;
-import java.io.Serializable;
-import java.time.LocalDateTime;
 
 /**
  * 联系留言实体
  */
 @Data
+@EqualsAndHashCode(callSuper = true)
 @TableName("t_contact_message")
-public class ContactMessage implements Serializable {
+public class ContactMessage extends BaseEntity {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -36,5 +37,5 @@ public class ContactMessage implements Serializable {
     private Integer isRead;
 
     /** 创建时间 */
-    private LocalDateTime createTime;
+    private java.time.LocalDateTime createTime;
 }
