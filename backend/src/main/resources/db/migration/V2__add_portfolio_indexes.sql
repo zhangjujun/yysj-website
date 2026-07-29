@@ -1,0 +1,13 @@
+-- FEAT-002 作品管理CMS索引补充
+-- 注：以下索引已在V1建表时创建，此文件保留用于记录目的
+-- V1建表语句已包含：
+--   idx_portfolio_cat_status (category, status, is_deleted)
+--   idx_portfolio_featured (is_featured, status, sort)
+--   idx_portfolio_publish_time (publish_time)
+--   idx_image_portfolio_id (portfolio_id, sort)
+
+-- 如需单独创建（非必须，因为V1已创建）：
+-- CREATE INDEX idx_portfolio_category_status ON t_portfolio (category, status, is_deleted);
+-- CREATE INDEX idx_portfolio_featured ON t_portfolio (is_featured, status, sort);
+-- CREATE INDEX idx_portfolio_publish_time ON t_portfolio (publish_time);
+-- CREATE INDEX idx_image_portfolio_id ON t_portfolio_image (portfolio_id, sort);

@@ -2,7 +2,9 @@ package com.yysj.modules.upload.task;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.yysj.modules.portfolio.dao.PortfolioDao;
+import com.yysj.modules.portfolio.dao.PortfolioImageDao;
 import com.yysj.modules.portfolio.entity.Portfolio;
+import com.yysj.modules.portfolio.entity.PortfolioImage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.coobird.thumbnailator.Thumbnails;
@@ -27,6 +29,7 @@ import java.util.concurrent.Executor;
 public class ImageProcessingTask {
 
     private final PortfolioDao portfolioDao;
+    private final PortfolioImageDao portfolioImageDao;
     @Qualifier("imageProcessingExecutor")
     private final Executor imageProcessingExecutor;
 
@@ -48,6 +51,15 @@ public class ImageProcessingTask {
      */
     public void submit(Long portfolioId, String imageUrl) {
         imageProcessingExecutor.execute(() -> process(portfolioId, imageUrl));
+    }
+
+    /**
+     * 提交详情图片处理任务
+     * @param imageId 作品图片ID
+     * @param imageUrl 原图URL
+     */
+    public void submitForPortfolioImage(Long imageId, String imageUrl) {
+        imageProcessingExecutor.execute(() -> processPortfolioImage(imageId, imageUrl));
     }
 
     /**
@@ -81,6 +93,46 @@ public class ImageProcessingTask {
             log.error("图片处理异常: portfolioId={}, error={}", portfolioId, e.getMessage(), e);
             // 图片处理失败仅记录日志，不重试
         }
+    }
+
+    /**
+     * 处理详情图片
+     */
+    private void processPortfolioImage(Long imageId, String imageUrl) {
+        log.info("开始处理详情图片: imageId={}, imageUrl={}", imageId, imageUrl);
+
+        try {
+            // 1. 下载原图
+            byte[] originalBytes = downloadImage(imageUrl);
+            if (originalBytes == null) {
+                log.error("详情图片下载失败: imageUrl={}", imageUrl);
+                return;
+            }
+
+            // 2. 生成缩略图
+            byte[] thumbBytes = generateThumbnail(originalBytes, THUMB_WIDTH, THUMB_HEIGHT);
+            String thumbUrl = uploadToCosForImage(thumbBytes, imageId, "thumb.webp");
+
+            // 3. 更新PortfolioImage记录
+            portfolioImageDao.update(null,
+                    new LambdaUpdateWrapper<PortfolioImage>()
+                            .eq(PortfolioImage::getId, imageId)
+                            .set(PortfolioImage::getImageThumb, thumbUrl)
+            );
+
+            log.info("详情图片处理完成: imageId={}, thumbUrl={}", imageId, thumbUrl);
+
+        } catch (Exception e) {
+            log.error("详情图片处理异常: imageId={}, error={}", imageId, e.getMessage(), e);
+        }
+    }
+
+    /**
+     * 上传详情图片缩略图到COS
+     */
+    private String uploadToCosForImage(byte[] data, Long imageId, String suffix) {
+        // 骨架实现 - 返回模拟URL
+        return String.format("https://assets.yysj.com/portfolio/images/%d_%s", imageId, suffix);
     }
 
     /**

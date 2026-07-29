@@ -17,6 +17,8 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.stereotype.Component;
@@ -24,6 +26,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.List;
 
 /**
  * Spring Security配置
@@ -110,7 +113,14 @@ public class SecurityConfig {
                     return;
                 }
 
-                // Token有效，继续
+                // Token有效，设置Spring Security上下文
+                String username = jwtConfig.getUsernameFromToken(token);
+                String role = jwtConfig.getRoleFromToken(token);
+                org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken authToken =
+                        new org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken(
+                                username, token, List.of(new SimpleGrantedAuthority("ROLE_" + role)));
+                SecurityContextHolder.getContext().setAuthentication(authToken);
+
                 filterChain.doFilter(request, response);
             } else {
                 // 非CMS接口直接放行
