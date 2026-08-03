@@ -115,7 +115,8 @@ public class PartnerServiceImpl implements IPartnerService {
         LambdaQueryWrapper<Partner> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Partner::getIsDeleted, 0)
                .orderByDesc(Partner::getSort)
-               .orderByDesc(Partner::getCreateTime);
+               .orderByDesc(Partner::getCreateTime)
+               .last("LIMIT 20");
         return partnerDao.selectList(wrapper)
                 .stream()
                 .map(this::toSiteVO)

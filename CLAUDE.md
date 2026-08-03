@@ -1,7 +1,11 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan:
-- **FEAT-003 (当前焦点)**: specs/003-partner-management/plan.md
+- **FEAT-007 (当前焦点)**: specs/007-brand-site/plan.md
+- **FEAT-006 (已完成)**: specs/006-portfolio-site/plan.md
+- **FEAT-005 (已完成)**: specs/005-company-management/plan.md
+- **FEAT-004 (已完成)**: specs/004-message-management/plan.md
+- **FEAT-003 (已完成)**: specs/003-partner-management/plan.md
 - **FEAT-002 (已完成)**: specs/002-portfolio-cms-management/plan.md
 - **FEAT-001 (已完成)**: specs/001-database-skeleton/plan.md
 <!-- SPECKIT END -->

@@ -114,6 +114,7 @@ public class CompanyServiceImpl implements ICompanyService {
         vo.setHeroImage(company.getHeroImage());
         vo.setHeroTitle(company.getHeroTitle());
         vo.setHeroSubtitle(company.getHeroSubtitle());
+        vo.setIntro(company.getIntro());
         return vo;
     }
 }

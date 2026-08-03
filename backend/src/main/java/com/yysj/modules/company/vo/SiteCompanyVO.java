@@ -28,4 +28,7 @@ public class SiteCompanyVO {
 
     /** Hero副标题 */
     private String heroSubtitle;
+
+    /** 公司简介 */
+    private String intro;
 }
