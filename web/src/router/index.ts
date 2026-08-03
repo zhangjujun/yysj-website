@@ -9,6 +9,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '首页' }
   },
   {
+    path: '/works/:id',
+    name: 'WorkDetail',
+    component: () => import('@/views/WorkDetailView.vue'),
+    meta: { title: '作品详情' }
+  },
+  {
     path: '/contact-us',
     name: 'ContactUs',
     component: () => import('@/views/contact-us/ContactUs.vue'),
