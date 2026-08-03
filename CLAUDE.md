@@ -1,6 +1,7 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan:
+- **FEAT-014 (规划中)**: specs/014-partners-page/plan.md
 - **FEAT-013 (已完成)**: specs/013-works-list-page/plan.md
 - **FEAT-012 (已完成)**: specs/012-seo-optimization/plan.md
 - **FEAT-011 (已完成)**: specs/011-work-detail-page/plan.md
