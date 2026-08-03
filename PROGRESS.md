@@ -2,7 +2,7 @@
 
 ## 项目快照
 - 一句话：品牌官网 CMS + 前台展示系统（Spring Boot 3 + Vue 3）
-- 当前里程碑：批次2 前台展示模块（FEAT-006~008）
+- 当前里程碑：FEAT-010 首页完成（批次2前台展示模块收尾）
 
 ## feature 列表
 - FEAT-001 数据库建模与基础架构骨架 — 已完成
@@ -14,17 +14,21 @@
 - FEAT-007 前台品牌页面 — 已完成
 - FEAT-008 联系留资与前台 — 已完成
 - FEAT-009 前台页面导航菜单 — 已完成
+- FEAT-010 首页开发 — 已完成
 
 ## 当前进度
-- 焦点 feature：批次2前台展示模块全部完成
-- 做到哪一步：FEAT-009 实现完成（NavBar 组件 + App.vue 集成）
-- 最新提交：f8089ea feat(FEAT-009): 完成前台页面导航菜单组件
-- 测试情况：vite build 成功，vue-tsc --noEmit 通过
+- 焦点 feature：FEAT-010 首页开发完成
+- 做到哪一步：全部 27 个 task 完成，vite build 成功，T028-T030 性能验证待手动执行
+- 最新提交：a94650d feat(FEAT-010): 完成首页开发
+- 测试情况：vite build SUCCESS (10.01s)，vue-tsc --noEmit 通过
 
 ## 下一步
-- 批次2前台展示模块全部完成
-- 可选：补充 FEAT-004/005 的单元测试
-- 可选：合并到 main 分支
+- FEAT-010 已合并到 master，可选：合并到 main 分支
+- FEAT-011 作品详情页（/works/:id）待启动
+- T028-T030 性能验证（手动，Lighthouse + DevTools）
+
+## 阻塞
+- 无
 
 ## 阻塞
 - 无
