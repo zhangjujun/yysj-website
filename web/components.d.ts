@@ -22,5 +22,9 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     ServiceAreas: typeof import('./src/components/home/ServiceAreas.vue')['default']
     SiteFooter: typeof import('./src/components/home/SiteFooter.vue')['default']
+    WorkCover: typeof import('./src/components/work-detail/WorkCover.vue')['default']
+    WorkImageGallery: typeof import('./src/components/work-detail/WorkImageGallery.vue')['default']
+    WorkInfoCard: typeof import('./src/components/work-detail/WorkInfoCard.vue')['default']
+    WorkRelated: typeof import('./src/components/work-detail/WorkRelated.vue')['default']
   }
 }
