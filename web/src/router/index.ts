@@ -21,6 +21,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '合作伙伴' }
   },
   {
+    path: '/about',
+    name: 'About',
+    component: () => import('@/views/AboutView.vue'),
+    meta: { title: '公司介绍' }
+  },
+  {
     path: '/works/:id',
     name: 'WorkDetail',
     component: () => import('@/views/WorkDetailView.vue'),

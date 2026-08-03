@@ -16,7 +16,8 @@ import http from '@/utils/http'
 const brandName = ref('印象品牌')
 const menuItems = ref<NavigationItem[]>([
   { label: '首页', route: '/' },
-  { label: '作品', route: '/portfolio' },
+  { label: '公司介绍', route: '/about' },
+  { label: '优秀作品', route: '/works' },
   { label: '合作伙伴', route: '/partners' },
   { label: '联系我们', route: '/contact-us' }
 ])
