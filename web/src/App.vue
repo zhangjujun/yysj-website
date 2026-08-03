@@ -1,22 +1,47 @@
 <template>
   <div id="app">
-    <router-view />
+    <NavBar :brand-name="brandName" :menu-items="menuItems" />
+    <main class="main-content">
+      <router-view />
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
-</script>
+import { ref, onMounted } from 'vue'
+import NavBar from '@/components/NavBar.vue'
+import type { NavigationItem } from '@/components/NavBar.vue'
+import http from '@/utils/http'
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+const brandName = ref('印象品牌')
+const menuItems = ref<NavigationItem[]>([
+  { label: '首页', route: '/' },
+  { label: '作品', route: '/portfolio' },
+  { label: '合作伙伴', route: '/partners' },
+  { label: '联系我们', route: '/contact-us' }
+])
+
+interface SiteCompanyVO {
+  companyName: string
+  phone: string
+  email: string
+  address: string
 }
 
-html, body, #app {
-  width: 100%;
-  height: 100%;
-  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+onMounted(async () => {
+  try {
+    const res = await http.get<SiteCompanyVO>('/v1/site/company') as unknown as { code: number; data: SiteCompanyVO }
+    if (res.code === 0 && res.data) {
+      brandName.value = res.data.companyName
+    }
+  } catch {
+    // use default brand name
+  }
+})
+</script>
+
+<style scoped>
+.main-content {
+  padding-top: 60px;
 }
 </style>
