@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /manage/
+
+Sitemap: https://www.yysj.com/api/v1/site/sitemap.xml

@@ -2,9 +2,11 @@
   <div class="work-detail-view">
     <NavBar />
     <main v-if="!loading && !error">
-      <WorkCover v-if="detail" :coverImage="detail.coverImage" :coverImageMedium="detail.coverImageMedium" />
-      <WorkInfoCard v-if="detail" :work="detail" />
-      <WorkImageGallery v-if="detail && detail.images?.length > 0" :images="detail.images" />
+      <article v-if="detail">
+        <WorkCover v-if="detail" :coverImage="detail.coverImage" :coverImageMedium="detail.coverImageMedium" />
+        <WorkInfoCard v-if="detail" :work="detail" />
+        <WorkImageGallery v-if="detail && detail.images?.length > 0" :images="detail.images" />
+      </article>
       <WorkRelated v-if="related.length > 0" :works="related" />
     </main>
     <div v-if="loading" class="skeleton-wrapper">
@@ -20,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import NavBar from '@/components/NavBar.vue'
 import WorkCover from '@/components/work-detail/WorkCover.vue'
@@ -29,6 +31,7 @@ import WorkImageGallery from '@/components/work-detail/WorkImageGallery.vue'
 import WorkRelated from '@/components/work-detail/WorkRelated.vue'
 import { getWorkDetail, getWorkRelated } from '@/api/work-detail'
 import type { WorkDetailVO, WorkRelatedVO } from '@/api/work-detail'
+import { useSeoMeta } from '@/composables/useSeoMeta'
 
 const route = useRoute()
 const detail = ref<WorkDetailVO | null>(null)
@@ -57,6 +60,67 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+// SEO meta
+watch(detail, (work) => {
+  if (work) {
+    const workUrl = `https://www.yysj.com/works/${work.id}`
+    const description = work.brief || work.description || work.title
+    const ogImage = work.coverImageMedium || work.coverImage
+
+    // JSON-LD: ItemList + BreadcrumbList
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${workUrl}/#breadcrumb`,
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: '首页',
+              item: 'https://www.yysj.com/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: '作品',
+              item: 'https://www.yysj.com/works',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: work.title,
+              item: workUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${workUrl}/#itemlist`,
+          name: `${work.categoryLabel}作品列表`,
+          itemListElement: {
+            '@type': 'ListItem',
+            position: 1,
+            url: workUrl,
+            name: work.title,
+          },
+        },
+      ],
+    }
+
+    useSeoMeta({
+      title: work.title,
+      description,
+      keywords: work.categoryLabel,
+      canonicalUrl: workUrl,
+      ogImage,
+      ogType: 'article',
+      jsonLd,
+    })
+  }
+}, { immediate: true })
 </script>
 
 <style scoped>

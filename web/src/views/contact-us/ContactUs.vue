@@ -66,10 +66,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { submitContact, getCompanyInfo, type ContactForm } from '@/api/contact'
+import { useSeoMeta } from '@/composables/useSeoMeta'
 
 const formRef = ref<FormInstance>()
 const submitting = ref(false)
@@ -151,6 +152,17 @@ const loadCompanyInfo = async () => {
 onMounted(() => {
   loadCompanyInfo()
 })
+
+// SEO meta
+watch(companyInfo, (info) => {
+  useSeoMeta({
+    title: '联系我们',
+    description: '欢迎联系印象品牌，如果您有任何问题或合作意向，欢迎填写表单联系我们',
+    keywords: '联系我们,品牌设计,合作咨询',
+    canonicalUrl: 'https://www.yysj.com/contact-us',
+    ogImage: undefined, // og:image 由首页 SEO meta 提供，此处不单独设置
+  })
+}, { immediate: true })
 </script>
 
 <style scoped>

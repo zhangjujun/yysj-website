@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import NavBar from '@/components/NavBar.vue'
 import HeroSection from '@/components/home/HeroSection.vue'
 import HeroSectionSkeleton from '@/components/home/HeroSectionSkeleton.vue'
@@ -32,6 +32,7 @@ import PartnersArea from '@/components/home/PartnersArea.vue'
 import SiteFooter from '@/components/home/SiteFooter.vue'
 import { getHomeData } from '@/api/home'
 import type { SiteHomeVO } from '@/api/home'
+import { useSeoMeta } from '@/composables/useSeoMeta'
 
 const homeData = ref<SiteHomeVO>({
   hero: { title: '', subtitle: '', image: '' },
@@ -55,6 +56,54 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+// SEO meta - 更新 meta 标签
+watch(homeData, (data) => {
+  if (data) {
+    // JSON-LD: Organization + WebSite + BreadcrumbList
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': 'https://www.yysj.com/#organization',
+          name: data.companyName || '印象品牌',
+          url: 'https://www.yysj.com/',
+          logo: data.heroImage || undefined,
+        },
+        {
+          '@type': 'WebSite',
+          '@id': 'https://www.yysj.com/#website',
+          url: 'https://www.yysj.com/',
+          name: data.companyName || '印象品牌',
+          publisher: { '@id': 'https://www.yysj.com/#organization' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yysj.com/#breadcrumb',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: '首页',
+              item: 'https://www.yysj.com/',
+            },
+          ],
+        },
+      ],
+    }
+
+    useSeoMeta({
+      title: '首页',
+      description: data.intro || '印象品牌 - 专业品牌设计服务商，提供画册设计、品牌视觉、易拉宝设计等服务',
+      keywords: '品牌设计,视觉设计,画册设计,易拉宝设计',
+      canonicalUrl: 'https://www.yysj.com/',
+      ogImage: data.heroImage || undefined,
+      ogType: 'website',
+      jsonLd,
+    })
+  }
+}, { immediate: true })
 </script>
 
 <style scoped>

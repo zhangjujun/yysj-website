@@ -1,6 +1,6 @@
 <template>
-  <div :class="['nav-bar', { 'nav-bar--scrolled': isScrolled }]">
-    <div class="nav-bar__container">
+  <header :class="['nav-bar', { 'nav-bar--scrolled': isScrolled }]">
+    <nav class="nav-bar__container" aria-label="主导航">
       <!-- Brand -->
       <router-link to="/" class="nav-bar__brand">
         {{ brandName }}
@@ -30,7 +30,7 @@
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
       </button>
-    </div>
+    </nav>
 
     <!-- Mobile Drawer -->
     <el-drawer
@@ -54,7 +54,7 @@
         </router-link>
       </div>
     </el-drawer>
-  </div>
+  </header>
 </template>
 
 <script setup lang="ts">
