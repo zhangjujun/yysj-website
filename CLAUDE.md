@@ -1,7 +1,9 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan:
-- **FEAT-008 (当前焦点)**: specs/008-contact-site/plan.md
+- **FEAT-010 (已完成)**: specs/010-site-home-page/plan.md
+- **FEAT-009 (已完成)**: specs/009-navigation-site/plan.md
+- **FEAT-008 (已完成)**: specs/008-contact-site/plan.md
 - **FEAT-007 (已完成)**: specs/007-brand-site/plan.md
 - **FEAT-006 (已完成)**: specs/006-portfolio-site/plan.md
 - **FEAT-005 (已完成)**: specs/005-company-management/plan.md

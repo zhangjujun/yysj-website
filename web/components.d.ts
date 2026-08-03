@@ -8,10 +8,19 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     ElButton: typeof import('element-plus/es')['ElButton']
+    ElDrawer: typeof import('element-plus/es')['ElDrawer']
     ElForm: typeof import('element-plus/es')['ElForm']
     ElFormItem: typeof import('element-plus/es')['ElFormItem']
     ElInput: typeof import('element-plus/es')['ElInput']
+    FeaturedWorks: typeof import('./src/components/home/FeaturedWorks.vue')['default']
+    FeaturedWorksSkeleton: typeof import('./src/components/home/FeaturedWorksSkeleton.vue')['default']
+    HeroSection: typeof import('./src/components/home/HeroSection.vue')['default']
+    HeroSectionSkeleton: typeof import('./src/components/home/HeroSectionSkeleton.vue')['default']
+    NavBar: typeof import('./src/components/NavBar.vue')['default']
+    PartnersArea: typeof import('./src/components/home/PartnersArea.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    ServiceAreas: typeof import('./src/components/home/ServiceAreas.vue')['default']
+    SiteFooter: typeof import('./src/components/home/SiteFooter.vue')['default']
   }
 }

@@ -4,7 +4,9 @@ import type { RouteRecordRaw } from 'vue-router'
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    redirect: '/contact-us'
+    name: 'Home',
+    component: () => import('@/views/HomeView.vue'),
+    meta: { title: '首页' }
   },
   {
     path: '/contact-us',
