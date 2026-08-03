@@ -12,17 +12,16 @@
 - FEAT-005 公司信息管理 CMS — 已完成
 - FEAT-006 前台作品展示 — 已完成
 - FEAT-007 前台品牌页面 — 已完成
-- FEAT-008 联系留资与后台 — 待启动
+- FEAT-008 联系留资与前台 — 已完成
 
 ## 当前进度
-- 焦点 feature：FEAT-007 前台品牌页面
-- 做到哪一步：FEAT-007 implement 完成（后台 API 已就绪，含首页聚合/公司信息/合作伙伴列表）
-- 最新提交：FEAT-007 后台 API 完成（BUILD SUCCESS）
-- 测试情况：mvn compile 通过；FEAT-007 后台 API 骨架完成，接口验证待前台前端联调
+- 焦点 feature：FEAT-008 联系留资与前台
+- 做到哪一步：FEAT-008 实现完成（前台页面 + 后台 API 复用）
+- 最新提交：3cb1fff feat(FEAT-008): 完成联系留资前台页面
+- 测试情况：vite build 成功，vue-tsc --noEmit 通过
 
 ## 下一步
-- FEAT-007 提交（git commit）
-- FEAT-008 联系留资与后台（下一个 feature）
+- 批次2前台展示模块全部完成
 - 可选：补充 FEAT-004/005 的单元测试
 
 ## 阻塞
