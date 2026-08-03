@@ -2,7 +2,7 @@
 
 ## 项目快照
 - 一句话：品牌官网 CMS + 前台展示系统（Spring Boot 3 + Vue 3）
-- 当前里程碑：FEAT-012 SEO 优化完成
+- 当前里程碑：FEAT-013 作品列表页完成
 
 ## feature 列表
 - FEAT-001 数据库建模与基础架构骨架 — 已完成
@@ -17,25 +17,27 @@
 - FEAT-010 首页开发 — 已完成
 - FEAT-011 作品详情页 — 已完成
 - FEAT-012 SEO 优化 — 已完成
+- FEAT-013 作品列表页 — 已完成
 
 ## 当前进度
-- 焦点 feature：FEAT-012 SEO 优化完成
-- 做到哪一步：T001-T018 完成，vite build SUCCESS；T019-T024 手动验证待执行
-- 最新提交：c7a7bb6 feat(FEAT-012): 完成 SEO 优化
-- 测试情况：vite build SUCCESS (23.48s)
+- 焦点 feature：FEAT-013 作品列表页完成
+- 做到哪一步：T001-T015 完成，vite build SUCCESS；T016-T024 手动验证待执行
+- 最新提交：c76d594 feat(FEAT-013): 完成作品列表页
+- 测试情况：vite build SUCCESS (17.14s)
 
 ## 下一步
-- 手动验证 SEO 效果（浏览器 DevTools / Lighthouse）：
-  - T019: 验证 /robots.txt 可访问
-  - T020: 验证 /api/v1/site/sitemap.xml 返回有效 XML
-  - T021: 验证三个页面的 title/description meta 标签
-  - T022: 验证 Open Graph 和 Twitter Card meta 标签
-  - T023: 验证 JSON-LD 结构化数据（Google Rich Results Test）
-  - T024: Lighthouse SEO 分数 ≥ 95
-- 可选：合并 FEAT-012 到 main 分支
-
-## 阻塞
-- 无
+- 手动验证作品列表页（浏览器 DevTools）：
+  - T016: 验证 /works 页面加载（3 列网格）
+  - T017: 验证 Tab 切换过滤 + URL ?category= 同步
+  - T018: 验证无限滚动加载更多作品
+  - T019: 验证骨架屏首次加载
+  - T020: 验证空状态（空分类显示）
+  - T021: 验证错误 + 重试按钮
+  - T022: 验证 WorksCard hover 动画（scale + overlay）
+  - T023: 验证响应式布局（DevTools）
+  - T024: 验证页面 title 和 meta 标签
+- 可选：合并 FEAT-013 到 main 分支
+- 待启动：FEAT-014 合作伙伴页 / FEAT-015 公司介绍页
 
 ## 阻塞
 - 无
