@@ -1,0 +1,29 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    redirect: '/contact-us'
+  },
+  {
+    path: '/contact-us',
+    name: 'ContactUs',
+    component: () => import('@/views/contact-us/ContactUs.vue'),
+    meta: { title: '联系我们' }
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+})
+
+router.beforeEach((to, _from, next) => {
+  if (to.meta.title) {
+    document.title = `${to.meta.title} - 印象品牌`
+  }
+  next()
+})
+
+export default router
