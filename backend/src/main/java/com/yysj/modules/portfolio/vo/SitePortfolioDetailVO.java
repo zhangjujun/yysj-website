@@ -15,8 +15,12 @@ public class SitePortfolioDetailVO {
     private String title;
     private String category;
     private String categoryLabel;
+    private String coverImage;
+    private String coverImageMedium;
+    private String brief;
     private String description;
     private LocalDateTime publishTime;
+    private Integer viewCount;
     private List<PortfolioImageVO> images;
     private NavigationVO prevWork;
     private NavigationVO nextWork;

@@ -5,6 +5,7 @@ import com.yysj.modules.portfolio.dto.PortfolioCreateDTO;
 import com.yysj.modules.portfolio.dto.PortfolioUpdateDTO;
 import com.yysj.modules.portfolio.entity.Portfolio;
 import com.yysj.modules.portfolio.vo.*;
+import java.util.List;
 
 /**
  * 作品服务接口
@@ -62,4 +63,9 @@ public interface PortfolioService {
      * 前台作品详情
      */
     SitePortfolioDetailVO siteDetail(Long id);
+
+    /**
+     * 首页精选作品
+     */
+    List<PortfolioCardVO> siteFeaturedWorks();
 }

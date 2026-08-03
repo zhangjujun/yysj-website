@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 前台作品展示接口
  */
@@ -40,5 +42,14 @@ public class SitePortfolioController {
     public Result<SitePortfolioDetailVO> detail(@PathVariable Long id) {
         SitePortfolioDetailVO detail = portfolioService.siteDetail(id);
         return Result.ok(detail);
+    }
+
+    /**
+     * 首页精选作品九宫格
+     */
+    @GetMapping("/featured-works")
+    public Result<List<PortfolioCardVO>> featuredWorks() {
+        List<PortfolioCardVO> result = portfolioService.siteFeaturedWorks();
+        return Result.ok(result);
     }
 }

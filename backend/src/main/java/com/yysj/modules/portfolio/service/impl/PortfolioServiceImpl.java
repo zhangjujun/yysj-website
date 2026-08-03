@@ -24,6 +24,7 @@ import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 /**
@@ -295,8 +296,12 @@ public class PortfolioServiceImpl implements PortfolioService {
         vo.setTitle(portfolio.getTitle());
         vo.setCategory(portfolio.getCategory());
         vo.setCategoryLabel(getCategoryLabel(portfolio.getCategory()));
+        vo.setCoverImage(portfolio.getCoverImage());
+        vo.setCoverImageMedium(portfolio.getCoverImageMedium());
+        vo.setBrief(portfolio.getBrief());
         vo.setDescription(portfolio.getDescription());
         vo.setPublishTime(portfolio.getPublishTime());
+        vo.setViewCount(portfolio.getViewCount());
 
         // 查询详情图片
         List<PortfolioImage> images = portfolioImageService.listByPortfolioId(id);
@@ -308,11 +313,10 @@ public class PortfolioServiceImpl implements PortfolioService {
         vo.setPrevWork(toNavigationVO(prevWork, "已是最早"));
         vo.setNextWork(toNavigationVO(nextWork, "已是最晚"));
 
-        // relatedWorks（同分类精选3条）
+        // relatedWorks（同分类已发布作品3条）
         List<Portfolio> related = portfolioDao.selectList(
                 new LambdaQueryWrapper<Portfolio>()
                         .eq(Portfolio::getCategory, portfolio.getCategory())
-                        .eq(Portfolio::getIsFeatured, 1)
                         .eq(Portfolio::getStatus, PortfolioStatus.PUBLISHED.getValue())
                         .ne(Portfolio::getId, id)
                         .orderByDesc(Portfolio::getSort)
@@ -320,7 +324,31 @@ public class PortfolioServiceImpl implements PortfolioService {
         );
         vo.setRelatedWorks(related.stream().map(this::toRelatedVO).collect(Collectors.toList()));
 
+        // 异步更新浏览次数，不阻塞主线程
+        final Long portfolioId = id;
+        CompletableFuture.runAsync(() -> {
+            try {
+                portfolioDao.updateViewCount(portfolioId);
+            } catch (Exception e) {
+                log.warn("更新浏览次数失败: portfolioId={}", portfolioId, e);
+            }
+        });
+
         return vo;
+    }
+
+    @Override
+    public List<PortfolioCardVO> siteFeaturedWorks() {
+        List<Portfolio> list = portfolioDao.selectList(
+                new LambdaQueryWrapper<Portfolio>()
+                        .eq(Portfolio::getIsDeleted, 0)
+                        .eq(Portfolio::getIsFeatured, 1)
+                        .eq(Portfolio::getStatus, PortfolioStatus.PUBLISHED.getValue())
+                        .orderByDesc(Portfolio::getSort)
+                        .orderByDesc(Portfolio::getCreateTime)
+                        .last("LIMIT 9")
+        );
+        return list.stream().map(this::toCardVO).collect(Collectors.toList());
     }
 
     // ========== 私有辅助方法 ==========
