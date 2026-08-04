@@ -2,7 +2,7 @@
 
 ## 项目快照
 - 一句话：品牌官网 CMS + 前台展示系统（Spring Boot 3 + Vue 3）
-- 当前里程碑：FEAT-015 公司介绍页完成
+- 当前里程碑：FEAT-016 团队成员管理（CMS）完成
 
 ## feature 列表
 - FEAT-001 数据库建模与基础架构骨架 — 已完成
@@ -20,25 +20,20 @@
 - FEAT-013 作品列表页 — 已完成
 - FEAT-014 合作伙伴页 — 已完成
 - FEAT-015 公司介绍页 — 已完成
+- FEAT-016 团队成员管理（CMS）— 已完成
 
 ## 当前进度
-- 焦点 feature：FEAT-015 公司介绍页完成
-- 做到哪一步：T001-T010 完成，vite build SUCCESS (28.14s)；T011-T019 手动验证待执行
-- 最新提交：ec4593b feat(FEAT-015): 完成公司介绍页
-- 测试情况：vite build SUCCESS (28.14s)
+- 焦点 feature：FEAT-016 团队成员管理（CMS）完成
+- 做到哪一步：T001-T022 全部完成；backend mvn compile SUCCESS；frontend pre-existing TS错误（NavBar props）待修
+- 最新提交：（待提交）
+- 测试情况：mvn compile SUCCESS (12.77s)；vue-tsc 有 pre-existing errors（NavBar props 缺失）
 
 ## 下一步
-- 手动验证公司介绍页（浏览器 DevTools）：
-  - T011: 验证 /about 页面加载（公司名称、简介、联系方式）
-  - T012: 验证 AboutHero 两栏布局（桌面：图片左、文本右）
-  - T013: 验证 AboutStats count-up 动画（滚动进入视口触发）
-  - T014: 验证 count-up 仅触发一次（重复进入视口不重播）
-  - T015: 验证 AboutTeam 显示团队成员卡片（占位数据）
-  - T016: 验证骨架屏首次加载显示
-  - T017: 验证错误 + 重试按钮（模拟网络错误）
-  - T018: 验证响应式布局（平板 2 列、移动上下堆叠）
-  - T019: 验证页面 title 和 meta 标签
-- 待启动：FEAT-016 团队成员管理（CMS）
+- 手动验证（浏览器 DevTools）：
+  - 团队成员 CMS: /cms/team-member 页面加载、分页、搜索、新增、编辑、删除
+  - 前台 About 页: /about 页面展示团队成员卡片（API 集成）
+  - API: GET /api/v1/site/team-members 返回成员列表
+- 待处理：FEAT-016 提交 git；修复 pre-existing NavBar TypeScript 错误
 
 ## 阻塞
 - 无

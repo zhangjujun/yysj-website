@@ -18,7 +18,7 @@
 
         <AboutStats />
 
-        <AboutTeam />
+        <AboutTeam :members="teamMembers" />
 
         <AboutContact
           :phone="about.phone"
@@ -41,9 +41,12 @@ import AboutSkeleton from '@/components/about/AboutSkeleton.vue'
 import AboutError from '@/components/about/AboutError.vue'
 import { getAbout } from '@/api/about'
 import type { AboutVO } from '@/api/about'
+import { getTeamMembers } from '@/api/team-member'
+import type { SiteTeamMemberVO } from '@/api/team-member'
 import { useSeoMeta } from '@/composables/useSeoMeta'
 
 const about = ref<AboutVO | null>(null)
+const teamMembers = ref<SiteTeamMemberVO[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
 
@@ -52,11 +55,18 @@ async function loadAbout() {
   error.value = null
 
   try {
-    const res = await getAbout()
-    if (res.data.code === 0) {
-      about.value = res.data.data
+    const [aboutRes, membersRes] = await Promise.all([getAbout(), getTeamMembers()])
+
+    if (aboutRes.data.code === 0) {
+      about.value = aboutRes.data.data
     } else {
       error.value = '公司信息加载失败'
+      loading.value = false
+      return
+    }
+
+    if (membersRes.data.code === 0 && membersRes.data.data) {
+      teamMembers.value = membersRes.data.data
     }
   } catch {
     error.value = '公司信息加载失败，请检查网络'

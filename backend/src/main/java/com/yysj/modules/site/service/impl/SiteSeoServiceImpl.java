@@ -47,9 +47,9 @@ public class SiteSeoServiceImpl implements SiteSeoService {
                 .orderByDesc(Portfolio::getPublishTime));
 
         for (Portfolio work : works) {
-            String lastmod = work.getPublishTime() != null
-                    ? work.getPublishTime().toLocalDate().format(DATE_FORMATTER)
-                    : LocalDate.now().format(DATE_FORMATTER);
+            LocalDate lastmod = work.getPublishTime() != null
+                    ? work.getPublishTime().toLocalDate()
+                    : LocalDate.now();
             xml.append(buildUrl("/works/" + work.getId(), lastmod, "0.8"));
         }
 

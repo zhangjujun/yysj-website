@@ -37,6 +37,12 @@ const routes: RouteRecordRaw[] = [
     name: 'ContactUs',
     component: () => import('@/views/contact-us/ContactUs.vue'),
     meta: { title: '联系我们' }
+  },
+  {
+    path: '/cms/team-member',
+    name: 'CmsTeamMember',
+    component: () => import('@/views/cms/team-member/TeamMemberList.vue'),
+    meta: { title: '团队成员管理', requiresAuth: true }
   }
 ]
 
